@@ -1,0 +1,51 @@
+{
+  "heading": "Quick Links",
+  "intro": "Deals, trials, referrals, and the fastest ways to get a better cinema room.",
+  "items": [
+    {
+      "id": "boxing-day-fire-tv",
+      "title": "Boxing Day Deal: Fire TV Stick 4K Max A$59",
+      "description": "Amazon AU Boxing Day price through 30 December. Plug it into the AVR for hi-res and Dolby Atmos music.",
+      "url": "https://www.amazon.com.au/Stick-Stream-Prime-Video-Netflix/dp/B0CW4F344C?tag=nogoodcinema-22",
+      "paid": true,
+      "external": true,
+      "badge": "Boxing Day"
+    },
+    {
+      "id": "amazon-music-unlimited",
+      "title": "Amazon Music Unlimited Free Trial",
+      "description": "Start a free trial and play lossless, Ultra HD, and Dolby Atmos music on a compatible Fire TV device.",
+      "url": "https://www.amazon.com.au/music/unlimited?tag=nogoodcinema-22",
+      "paid": true,
+      "external": true,
+      "badge": "Free trial"
+    },
+    {
+      "id": "starlink-referral",
+      "title": "Starlink $150 Credit Referral",
+      "description": "Regional internet that actually keeps a cinema room streaming. Referral credit is $150.",
+      "url": "https://starlink.com/?referral=RC-221004-89047-4",
+      "paid": false,
+      "external": true,
+      "badge": "Referral"
+    },
+    {
+      "id": "toolkit",
+      "title": "Free Home Theatre Toolkit & 3D Room Designer",
+      "description": "Speaker placement, screen size, and room-planning tools. Public launch is coming; the toolkit page is live now.",
+      "url": "/tools",
+      "paid": false,
+      "external": false,
+      "badge": "Coming soon"
+    },
+    {
+      "id": "consult",
+      "title": "Book a Home Theatre Consult",
+      "description": "Start with the free room questionnaire, then step up to 1:1 planning or a full local build.",
+      "url": "/consulting",
+      "paid": false,
+      "external": false,
+      "badge": "Consult"
+    }
+  ]
+}

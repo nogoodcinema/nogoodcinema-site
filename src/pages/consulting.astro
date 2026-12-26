@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { consulting, site } from "../lib/content";
+---
+
+<BaseLayout
+  title="Consulting"
+  description="Home theatre consulting from No, Good Cinema: free room kit, 1:1 cinema planning, and full local builds."
+  path="/consulting"
+>
+  <section class="site-shell grid gap-8 py-12">
+    <div>
+      <p class="text-sm font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Room help that starts with the room</p>
+      <h1 class="display mt-2 text-4xl md:text-5xl">{consulting.heading}</h1>
+      <p class="muted mt-3 max-w-3xl text-lg">{consulting.intro}</p>
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-3">
+      {
+        consulting.tiers.map((tier) => (
+          <article class="card grid gap-3 p-6">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{tier.price}</p>
+            <h2 class="display text-2xl">{tier.name}</h2>
+            <p class="muted">{tier.summary}</p>
+            <ul class="grid gap-2 pl-5">
+              {tier.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <a class="btn btn-primary mt-2 w-fit" href={tier.ctaHref}>{tier.ctaLabel}</a>
+          </article>
+        ))
+      }
+    </div>
+
+    <section class="card grid gap-5 p-6 md:p-8" id="questionnaire">
+      <div>
+        <h2 class="display text-3xl">{consulting.questionnaire.heading}</h2>
+        <p class="muted mt-2">{consulting.questionnaire.intro}</p>
+      </div>
+
+      <form class="grid gap-4" action={consulting.formAction} method="POST">
+        <input type="hidden" name="_subject" value={consulting.formSubject} />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
+        <div class="grid gap-4 md:grid-cols-2">
+          <label>
+            Name
+            <input type="text" name="name" required autocomplete="name" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required autocomplete="email" />
+          </label>
+        </div>
+
+        <label>
+          Location / Country
+          <input type="text" name="location" required placeholder="e.g. Regional Victoria, Australia" />
+        </label>
+
+        <fieldset class="grid gap-3">
+          <legend class="font-bold">Room dimensions L × W × H</legend>
+          <div class="grid gap-3 md:grid-cols-3">
+            <label>
+              Length
+              <input type="text" name="room_length" required placeholder="6.0m" />
+            </label>
+            <label>
+              Width
+              <input type="text" name="room_width" required placeholder="4.0m" />
+            </label>
+            <label>
+              Height
+              <input type="text" name="room_height" required placeholder="2.4m" />
+            </label>
+          </div>
+        </fieldset>
+
+        <label>
+          Current / Planned Setup
+          <textarea name="setup" rows="4" required placeholder="Speakers, AVR, projector or TV, seating, and what you already own."></textarea>
+        </label>
+
+        <label>
+          Budget Band
+          <select name="budget" required>
+            <option value="">Select a band</option>
+            {consulting.questionnaire.budgetBands.map((band) => <option value={band}>{band}</option>)}
+          </select>
+        </label>
+
+        <label>
+          Biggest Goal / Challenge
+          <textarea name="goal" rows="4" required placeholder="Atmos music, movie night, a first projector, neighbour noise, budget limits…"></textarea>
+        </label>
+
+        <button class="btn btn-accent w-fit" type="submit">{consulting.questionnaire.submitLabel}</button>
+      </form>
+
+      <p class="muted break-words">
+        {consulting.questionnaire.fallbackLabel}{" "}
+        <a class="text-[var(--accent)]" href={consulting.mailto}>{site.salesEmail}</a>
+      </p>
+    </section>
+  </section>
+</BaseLayout>

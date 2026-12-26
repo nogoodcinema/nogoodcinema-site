@@ -1,0 +1,61 @@
+{
+  "heading": "Home Theatre Consulting",
+  "intro": "Practical cinema-room help for Australian homes, from a free starter kit through to a full local build. Start with the questionnaire so the advice matches the room you actually have.",
+  "formAction": "https://formsubmit.co/sales@nogoodcinema.com",
+  "formSubject": "No, Good Cinema — Free Home Theatre Questionnaire",
+  "mailto": "mailto:sales@nogoodcinema.com",
+  "tiers": [
+    {
+      "id": "tier-1",
+      "name": "Tier 1 — Free Room Kit & Buying Guide",
+      "price": "Free",
+      "summary": "Submit the free questionnaire and get a starter kit plus a buying guide matched to your room, budget, and goals.",
+      "points": [
+        "Free Home Theatre Questionnaire",
+        "Room-size and layout starter notes",
+        "Buying-guide direction before you spend on the wrong box"
+      ],
+      "ctaLabel": "Submit the free questionnaire",
+      "ctaHref": "#questionnaire"
+    },
+    {
+      "id": "tier-2",
+      "name": "Tier 2 — 1:1 Personal Cinema Journey",
+      "price": "Paid consult",
+      "summary": "Direct consultation, layout review, gear matching, and an upgrade roadmap you can actually follow.",
+      "points": [
+        "1:1 conversation about the room and how you watch",
+        "Layout review for seating, screen, and Atmos speakers",
+        "Gear matching and a staged upgrade roadmap"
+      ],
+      "ctaLabel": "Book a 1:1 consult",
+      "ctaHref": "mailto:sales@nogoodcinema.com?subject=Tier%202%20cinema%20consult"
+    },
+    {
+      "id": "tier-3",
+      "name": "Tier 3 — Full Build & Local Trade Partnering",
+      "price": "Project quote",
+      "summary": "End-to-end build coordination with local trade partners, from empty room to a finished cinema that works on night one.",
+      "points": [
+        "End-to-end build coordination",
+        "Local trade partnering for electrical, construction, and install",
+        "Commissioning notes so the room is ready for movies and Atmos music"
+      ],
+      "ctaLabel": "Enquire about a full build",
+      "ctaHref": "mailto:sales@nogoodcinema.com?subject=Tier%203%20full%20cinema%20build"
+    }
+  ],
+  "questionnaire": {
+    "heading": "Free Home Theatre Questionnaire",
+    "intro": "Tell me about the room. This is the starting point for the free kit and for any later consult.",
+    "submitLabel": "Send questionnaire",
+    "fallbackLabel": "Prefer email? Write to",
+    "budgetBands": [
+      "Under A$2,000",
+      "A$2,000 – A$5,000",
+      "A$5,000 – A$15,000",
+      "A$15,000 – A$40,000",
+      "A$40,000+"
+    ]
+  }
+}

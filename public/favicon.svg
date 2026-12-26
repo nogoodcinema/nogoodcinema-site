@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="No, Good Cinema">
+  <rect width="64" height="64" rx="14" fill="#0A0810"/>
+  <rect x="8" y="16" width="48" height="28" rx="3" fill="#1A1228" stroke="#7C3AED" stroke-width="2"/>
+  <path d="M14 22h36v16H14z" fill="#0A0810"/>
+  <path d="M27 25.5v9l9-4.5-9-4.5z" fill="#F59E0B"/>
+  <rect x="18" y="48" width="28" height="4" rx="2" fill="#9333EA"/>
+  <circle cx="16" cy="50" r="2" fill="#F59E0B"/>
+  <circle cx="48" cy="50" r="2" fill="#F59E0B"/>
+</svg>
