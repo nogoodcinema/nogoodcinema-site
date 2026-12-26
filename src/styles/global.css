@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+}
+
+:root,
+[data-theme="bourbon-purple"] {
+  --bg: #0a0810;
+  --bg-elevated: #140f1c;
+  --bg-card: #1a1424;
+  --border: rgba(147, 51, 234, 0.28);
+  --text: #f6f1ea;
+  --muted: #c9bfd6;
+  --primary: #7c3aed;
+  --primary-2: #9333ea;
+  --accent: #f59e0b;
+  --accent-text: #1a1204;
+  --ring: rgba(245, 158, 11, 0.55);
+  --hero-glow: rgba(124, 58, 237, 0.28);
+}
+
+[data-theme="midnight-blue"] {
+  --bg: #070b14;
+  --bg-elevated: #0d1524;
+  --bg-card: #121c2e;
+  --border: rgba(59, 130, 246, 0.3);
+  --text: #eef4fb;
+  --muted: #b7c6d8;
+  --primary: #2563eb;
+  --primary-2: #3b82f6;
+  --accent: #38bdf8;
+  --accent-text: #041018;
+  --ring: rgba(56, 189, 248, 0.55);
+  --hero-glow: rgba(37, 99, 235, 0.28);
+}
+
+[data-theme="obsidian-amber"] {
+  --bg: #0d0907;
+  --bg-elevated: #17110d;
+  --bg-card: #1e1611;
+  --border: rgba(217, 119, 6, 0.32);
+  --text: #f7efe6;
+  --muted: #d2c2b2;
+  --primary: #d97706;
+  --primary-2: #f59e0b;
+  --accent: #a855f7;
+  --accent-text: #14081c;
+  --ring: rgba(168, 85, 247, 0.5);
+  --hero-glow: rgba(217, 119, 6, 0.24);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, var(--hero-glow), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 50%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.site-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.card {
+  background: color-mix(in srgb, var(--bg-card) 92%, black);
+  border: 1px solid var(--border);
+  border-radius: 1.15rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.78rem 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: white;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.paid-mark {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.prose-ngc {
+  max-width: 46rem;
+}
+
+.prose-ngc h2 {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  margin: 2rem 0 0.7rem;
+}
+
+.prose-ngc p,
+.prose-ngc li {
+  color: var(--text);
+}
+
+.prose-ngc a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+.prose-ngc ul,
+.prose-ngc ol {
+  padding-left: 1.2rem;
+}
+
+.prose-ngc strong {
+  color: var(--text);
+}
+
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.2rem;
+  background: color-mix(in srgb, var(--bg-elevated) 80%, transparent);
+}
+
+.theme-pill button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.28rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-pill button[aria-pressed="true"] {
+  background: var(--primary);
+  color: white;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--text);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border-radius: 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  padding: 0.75rem 0.85rem;
+  font: inherit;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 650;
+}
+
+.filter-pill {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.filter-pill[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}

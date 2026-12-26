@@ -1,0 +1,311 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: site
+    label: Site settings
+    type: file
+    path: src/data/site.json
+    icon: Settings01
+    fields:
+      - name: siteName
+        label: Site name
+        type: string
+        required: true
+      - name: tagline
+        type: string
+      - name: description
+        type: text
+      - name: canonicalUrl
+        label: Canonical URL
+        type: string
+      - name: defaultTheme
+        label: Active colour theme
+        type: select
+        description: Default palette for visitors. The header/footer switcher is a live preview only.
+        options:
+          values:
+            - value: bourbon-purple
+              label: Bourbon Purple
+            - value: midnight-blue
+              label: Midnight Blue
+            - value: obsidian-amber
+              label: Obsidian Amber
+      - name: youtubeUrl
+        label: YouTube URL
+        type: string
+      - name: salesEmail
+        label: Sales email
+        type: string
+      - name: ashEmail
+        label: Ash email
+        type: string
+      - name: amazonDisclosure
+        label: Amazon disclosure
+        type: text
+      - name: affiliateNote
+        label: Affiliate note
+        type: text
+      - name: starlinkReferralUrl
+        label: Starlink referral URL
+        type: string
+      - name: starlinkCredit
+        label: Starlink credit
+        type: string
+      - name: heroEyebrow
+        type: string
+      - name: heroTitle
+        type: string
+      - name: heroLead
+        type: text
+      - name: ctaYoutube
+        label: YouTube CTA
+        type: string
+      - name: ctaConsult
+        label: Consult CTA
+        type: string
+      - name: ctaGear
+        label: Gear CTA
+        type: string
+      - name: footerBlurb
+        type: text
+      - name: referenceRoom
+        label: Reference room
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: intro
+            type: text
+          - name: dimensions
+            type: string
+          - name: layout
+            type: string
+          - name: items
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: name
+                type: string
+              - name: role
+                type: string
+              - name: detail
+                type: text
+              - name: ctaLabel
+                type: string
+              - name: ctaUrl
+                type: string
+
+  - name: links
+    label: Featured links
+    type: file
+    path: src/data/links.json
+    icon: Link01
+    fields:
+      - name: heading
+        type: string
+      - name: intro
+        type: text
+      - name: items
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: id
+            type: string
+          - name: title
+            type: string
+            required: true
+          - name: description
+            type: text
+          - name: url
+            type: string
+            required: true
+          - name: badge
+            type: string
+          - name: paid
+            label: Paid / affiliate link
+            type: boolean
+          - name: external
+            type: boolean
+
+  - name: gear
+    label: Affiliate gear catalog
+    type: file
+    path: src/data/gear.json
+    icon: ShoppingBag01
+    fields:
+      - name: activeMarket
+        label: Active market
+        type: select
+        options:
+          values:
+            - value: AU
+              label: Australia
+            - value: US
+              label: United States
+            - value: UK
+              label: United Kingdom
+      - name: disclosure
+        type: text
+      - name: intro
+        type: text
+      - name: markets
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label} ({id})"
+        fields:
+          - name: id
+            type: string
+          - name: label
+            type: string
+          - name: associateTag
+            type: string
+          - name: currency
+            type: string
+          - name: storefront
+            type: string
+          - name: products
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - name: id
+                type: string
+              - name: market
+                type: string
+              - name: category
+                type: string
+              - name: name
+                type: string
+              - name: asin
+                type: string
+              - name: url
+                type: string
+              - name: commissionTier
+                type: string
+              - name: videoTieIn
+                type: string
+              - name: note
+                type: text
+              - name: availability
+                type: select
+                options:
+                  values:
+                    - available
+                    - check
+                    - unavailable
+              - name: featured
+                type: boolean
+              - name: paid
+                type: boolean
+
+  - name: consulting
+    label: Consulting
+    type: file
+    path: src/data/consulting.json
+    icon: MessageChatCircle
+    fields:
+      - name: heading
+        type: string
+      - name: intro
+        type: text
+      - name: formAction
+        type: string
+      - name: formSubject
+        type: string
+      - name: mailto
+        type: string
+      - name: tiers
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{name}"
+        fields:
+          - name: id
+            type: string
+          - name: name
+            type: string
+          - name: price
+            type: string
+          - name: summary
+            type: text
+          - name: points
+            type: string
+            list: true
+          - name: ctaLabel
+            type: string
+          - name: ctaHref
+            type: string
+      - name: questionnaire
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: intro
+            type: text
+          - name: submitLabel
+            type: string
+          - name: fallbackLabel
+            type: string
+          - name: budgetBands
+            type: string
+            list: true
+
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: src/content/blog
+    icon: News01
+    filename: "{primary}.md"
+    view:
+      fields: [title, pubDate, featured, draft]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+        required: true
+      - name: pubDate
+        label: Publish date
+        type: date
+        required: true
+      - name: updatedDate
+        label: Updated date
+        type: date
+      - name: tags
+        type: string
+        list: true
+      - name: youtubeId
+        label: YouTube video ID
+        type: string
+        description: Optional. Paste only the ID, for example dQw4w9WgXcQ.
+      - name: featured
+        type: boolean
+      - name: draft
+        type: boolean
+      - name: body
+        type: rich-text
+        options:
+          html:
+            embeds:
+              providers: [youtube]

@@ -1,0 +1,102 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatDate, links, readingTime, site } from "../lib/content";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout title={site.siteName} description={site.description} path="/">
+  <section class="site-shell grid gap-8 py-14 md:grid-cols-[1.3fr_0.7fr] md:items-center">
+    <div class="grid gap-5">
+      <p class="text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent)]">{site.heroEyebrow}</p>
+      <h1 class="display text-5xl leading-[0.95] md:text-7xl">{site.heroTitle}</h1>
+      <p class="muted max-w-2xl text-lg">{site.heroLead}</p>
+      <div class="flex flex-wrap gap-3">
+        <a class="btn btn-primary" href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">{site.ctaYoutube}</a>
+        <a class="btn btn-accent" href="/consulting">{site.ctaConsult}</a>
+        <a class="btn btn-ghost" href="/gear">{site.ctaGear}</a>
+      </div>
+    </div>
+    <aside class="card grid gap-3 p-6">
+      <p class="text-sm font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Reference room</p>
+      <p class="display text-3xl">{site.referenceRoom.dimensions}</p>
+      <p class="muted">{site.referenceRoom.layout} · dark-room projector cinema in regional Australia</p>
+      <a class="btn btn-ghost" href="#reference-room">See the gear I rely on</a>
+    </aside>
+  </section>
+
+  <section class="site-shell grid gap-5 py-8" id="quick-links">
+    <div>
+      <h2 class="display text-3xl">{links.heading}</h2>
+      <p class="muted mt-2">{links.intro}</p>
+    </div>
+    <div class="grid gap-3">
+      {
+        links.items.map((item) => (
+          <a
+            class="card flex flex-col gap-2 p-5 no-underline transition hover:-translate-y-0.5 md:flex-row md:items-center md:justify-between"
+            href={item.url}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? (item.paid ? "sponsored noopener noreferrer" : "noopener noreferrer") : undefined}
+          >
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{item.badge}</p>
+              <h3 class="mt-1 text-xl font-bold">
+                {item.title}
+                {item.paid && <span class="paid-mark"> (paid link)</span>}
+              </h3>
+              <p class="muted mt-1">{item.description}</p>
+            </div>
+            <span class="btn btn-ghost shrink-0">Open</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="site-shell grid gap-5 py-8">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="display text-3xl">Latest Blog Posts</h2>
+      <a class="text-[var(--accent)]" href="/blog">All posts</a>
+    </div>
+    <div class="grid gap-4">
+      {
+        posts.map((post) => (
+          <a class="card grid gap-2 p-6 no-underline" href={`/blog/${post.id}`}>
+            <p class="muted text-sm">
+              {formatDate(post.data.pubDate)} · {readingTime(post.body ?? "")} min read
+            </p>
+            <h3 class="display text-2xl">{post.data.title}</h3>
+            <p class="muted">{post.data.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="site-shell grid gap-5 py-8" id="reference-room">
+    <div>
+      <h2 class="display text-3xl">{site.referenceRoom.heading}</h2>
+      <p class="muted mt-2 max-w-3xl">{site.referenceRoom.intro}</p>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2">
+      {
+        site.referenceRoom.items.map((item) => (
+          <article class="card grid gap-2 p-5">
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{item.role}</p>
+            <h3 class="text-xl font-bold">{item.name}</h3>
+            <p class="muted">{item.detail}</p>
+            {"ctaUrl" in item && item.ctaUrl && (
+              <a class="btn btn-accent mt-2 w-fit" href={item.ctaUrl} target="_blank" rel="noopener noreferrer">
+                {item.ctaLabel}
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

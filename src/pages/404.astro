@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found" description="That page is not on No, Good Cinema." path="/404">
+  <section class="site-shell grid gap-4 py-16">
+    <h1 class="display text-4xl">Page not found</h1>
+    <p class="muted">That URL is not on this site. Head back to the hub or the latest guides.</p>
+    <div class="flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="/">Home</a>
+      <a class="btn btn-ghost" href="/blog">Blog</a>
+    </div>
+  </section>
+</BaseLayout>

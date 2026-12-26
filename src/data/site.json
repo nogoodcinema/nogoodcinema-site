@@ -1,0 +1,71 @@
+{
+  "siteName": "No, Good Cinema",
+  "tagline": "Regional Australian home theatre builds, Dolby Atmos setups, and real-world gear testing.",
+  "description": "No, Good Cinema is Ash's Australian home theatre channel: real-room Dolby Atmos setups, projector and AVR testing, and practical consulting for cinema rooms that actually get used.",
+  "canonicalUrl": "https://nogoodcinema.com",
+  "defaultTheme": "bourbon-purple",
+  "youtubeUrl": "https://www.youtube.com/@NoGoodCinema",
+  "salesEmail": "sales@nogoodcinema.com",
+  "ashEmail": "ash@nogoodcinema.com",
+  "amazonDisclosure": "As an Amazon Associate I earn from qualifying purchases.",
+  "affiliateNote": "Some links are affiliate or referral links. If you buy through them I may earn a small commission at no extra cost to you.",
+  "starlinkReferralUrl": "https://starlink.com/?referral=RC-221004-89047-4",
+  "starlinkCredit": "$150",
+  "heroEyebrow": "Australian home theatre, tested in a real room",
+  "heroTitle": "No, Good Cinema",
+  "heroLead": "Regional Australian home theatre builds, Dolby Atmos setups, and real-world gear testing. Don't just take my word for it — let your ears and eyes be the judge.",
+  "ctaYoutube": "Watch on YouTube",
+  "ctaConsult": "Book a Room Consult",
+  "ctaGear": "Featured Gear & Deals",
+  "referenceRoom": {
+    "heading": "Tech I Rely On & Reference Room",
+    "intro": "This is the room the reviews come from: a 6.0m × 4.0m × 2.4m 9.2.6 cinema with dark walls, handmade acoustic treatment, and gear that has to work on movie night, not just on a spec sheet.",
+    "dimensions": "6.0m × 4.0m × 2.4m",
+    "layout": "9.2.6 Dolby Atmos",
+    "items": [
+      {
+        "name": "Anthem MRX 1140",
+        "role": "AV receiver",
+        "detail": "The hub of the 9.2.6 Atmos room: HDMI switching, room correction, and the display that confirms native Atmos playback."
+      },
+      {
+        "name": "Valerion VisionMaster Max",
+        "role": "Projector",
+        "detail": "Real-room projector testing on a large scope screen, including throw, contrast, HDR, and fan noise from the seats."
+      },
+      {
+        "name": "Elite Screens 158\" 2.35:1 AT scope screen",
+        "role": "Screen",
+        "detail": "A 158-inch acoustically transparent 2.35:1 fixed scope screen that runs almost wall to wall in a 4m-wide room."
+      },
+      {
+        "name": "Spexman ACE 50 M",
+        "role": "Anamorphic lens",
+        "detail": "Used with the scope screen so 2.35:1 films fill the width without wasting projector pixels on letterbox bars."
+      },
+      {
+        "name": "HDfury 8K Luma",
+        "role": "HDMI / aspect-ratio switching",
+        "detail": "In the chain for 8K HDMI handling and aspect-ratio switching between scope and 16:9 content."
+      },
+      {
+        "name": "DIY QRDude diffusers & absorbers",
+        "role": "Acoustic treatment",
+        "detail": "Handmade wooden diffusers and absorber panels built with free QRDude software, tuned for this room rather than a showroom."
+      },
+      {
+        "name": "Starlink",
+        "role": "Regional internet",
+        "detail": "Reliable high-speed internet for a regional Australian cinema room, streaming, and remote work. Use the referral for a $150 credit.",
+        "ctaLabel": "Get $150 Starlink credit",
+        "ctaUrl": "https://starlink.com/?referral=RC-221004-89047-4"
+      },
+      {
+        "name": "Sigenergy",
+        "role": "Home energy",
+        "detail": "Home energy hardware that keeps the cinema, network, and household running without treating power as an afterthought."
+      }
+    ]
+  },
+  "footerBlurb": "Real-room home theatre from regional Australia. Reviews, Dolby Atmos setups, and practical consulting."
+}

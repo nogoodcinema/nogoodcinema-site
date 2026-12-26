@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate, readingTime, site } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingTime(post.body ?? "");
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  path={`/blog/${post.id}`}
+  ogType="article"
+>
+  <article class="site-shell grid gap-6 py-12">
+    <p class="muted text-sm">
+      <a href="/blog">Blog</a> · {formatDate(post.data.pubDate)} · {minutes} min read
+    </p>
+    <h1 class="display max-w-4xl text-4xl md:text-5xl">{post.data.title}</h1>
+    <p class="muted max-w-3xl text-lg">{post.data.description}</p>
+    <div class="flex flex-wrap gap-2">
+      {post.data.tags.map((tag) => (
+        <span class="rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold">{tag}</span>
+      ))}
+    </div>
+
+    {
+      post.data.youtubeId && (
+        <div class="card overflow-hidden">
+          <iframe
+            class="aspect-video w-full"
+            src={`https://www.youtube-nocookie.com/embed/${post.data.youtubeId}`}
+            title={post.data.title}
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          />
+        </div>
+      )
+    }
+
+    <div class="prose-ngc">
+      <Content />
+    </div>
+
+    <p class="text-sm">{site.amazonDisclosure}</p>
+  </article>
+</BaseLayout>
