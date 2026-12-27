@@ -13,8 +13,22 @@ export const themes = [
 
 export type ThemeId = (typeof themes)[number]["id"];
 
+export const displayModes = [
+  { id: "dark", label: "Dark" },
+  { id: "dim", label: "Dim" },
+  { id: "light", label: "Light" },
+] as const;
+
+export type DisplayModeId = (typeof displayModes)[number]["id"];
+
+export const defaultDisplayMode: DisplayModeId = "dark";
+
 export function isThemeId(value: string): value is ThemeId {
   return themes.some((theme) => theme.id === value);
+}
+
+export function isDisplayModeId(value: string): value is DisplayModeId {
+  return displayModes.some((mode) => mode.id === value);
 }
 
 export function readingTime(markdown: string): number {

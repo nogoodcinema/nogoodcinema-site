@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { isThemeId, site } from "../lib/content";
+import { defaultDisplayMode, displayModes, isThemeId, site, themes } from "../lib/content";
 
 interface Props {
   title: string;
@@ -23,6 +23,8 @@ const {
 } = Astro.props;
 
 const defaultTheme = isThemeId(site.defaultTheme) ? site.defaultTheme : "bourbon-purple";
+const allowedThemes = themes.map((theme) => theme.id);
+const allowedModes = displayModes.map((mode) => mode.id);
 const canonical = new URL(path === "/" ? "/" : path.replace(/\/$/, ""), site.canonicalUrl).href;
 const fullTitle = title === site.siteName ? title : `${title} · ${site.siteName}`;
 const defaultOgImage = `${site.canonicalUrl}/og-image.jpg`;
@@ -38,10 +40,27 @@ const usingDefaultOgImage = ogImage === defaultOgImage;
 ---
 
 <!doctype html>
-<html lang="en-AU" data-theme={defaultTheme}>
+<html lang="en-AU" data-theme={defaultTheme} data-mode={defaultDisplayMode}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <script is:inline define:vars={{ defaultTheme, defaultDisplayMode, allowedThemes, allowedModes }}>
+      try {
+        const preview = localStorage.getItem("ngc-theme-preview");
+        const theme = allowedThemes.includes(preview) ? preview : defaultTheme;
+        document.documentElement.setAttribute("data-theme", theme);
+
+        const storedMode = localStorage.getItem("ngc-display-mode");
+        const mode = allowedModes.includes(storedMode) ? storedMode : defaultDisplayMode;
+        document.documentElement.setAttribute("data-mode", mode);
+        const colorScheme = document.querySelector('meta[name="color-scheme"]');
+        if (colorScheme) colorScheme.setAttribute("content", mode === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", defaultTheme);
+        document.documentElement.setAttribute("data-mode", defaultDisplayMode);
+      }
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -71,16 +90,6 @@ const usingDefaultOgImage = ogImage === defaultOgImage;
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <script is:inline define:vars={{ defaultTheme }}>
-      try {
-        const preview = localStorage.getItem("ngc-theme-preview");
-        const allowed = ["bourbon-purple", "midnight-blue", "obsidian-amber"];
-        const theme = allowed.includes(preview) ? preview : defaultTheme;
-        document.documentElement.setAttribute("data-theme", theme);
-      } catch (e) {
-        document.documentElement.setAttribute("data-theme", defaultTheme);
-      }
-    </script>
   </head>
   <body>
     <Header />
