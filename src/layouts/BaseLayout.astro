@@ -9,6 +9,7 @@ interface Props {
   description?: string;
   path?: string;
   ogType?: string;
+  image?: string;
 }
 
 const {
@@ -16,11 +17,21 @@ const {
   description = site.description,
   path = Astro.url.pathname,
   ogType = "website",
+  image,
 } = Astro.props;
 
 const defaultTheme = isThemeId(site.defaultTheme) ? site.defaultTheme : "bourbon-purple";
 const canonical = new URL(path === "/" ? "/" : path.replace(/\/$/, ""), site.canonicalUrl).href;
 const fullTitle = title === site.siteName ? title : `${title} · ${site.siteName}`;
+const defaultOgImage = `${site.canonicalUrl}/og-image.jpg`;
+const ogImage = image
+  ? image.startsWith("http://") || image.startsWith("https://")
+    ? image
+    : new URL(image, site.canonicalUrl).href
+  : defaultOgImage;
+const ogImageAlt =
+  "No, Good Cinema — 9.2.6 Dolby Atmos home theatre builds, gear guides, and free toolkit";
+const usingDefaultOgImage = ogImage === defaultOgImage;
 ---
 
 <!doctype html>
@@ -38,10 +49,19 @@ const fullTitle = title === site.siteName ? title : `${title} · ${site.siteName
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${site.canonicalUrl}/favicon.svg`} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    {usingDefaultOgImage && (
+      <>
+        <meta property="og:image:width" content="1280" />
+        <meta property="og:image:height" content="720" />
+      </>
+    )}
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
