@@ -21,7 +21,7 @@ export const displayModes = [
 
 export type DisplayModeId = (typeof displayModes)[number]["id"];
 
-export const defaultDisplayMode: DisplayModeId = "dark";
+export const defaultDisplayMode: DisplayModeId = "dim";
 
 export function isThemeId(value: string): value is ThemeId {
   return themes.some((theme) => theme.id === value);

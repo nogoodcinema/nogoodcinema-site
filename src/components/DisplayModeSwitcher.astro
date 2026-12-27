@@ -16,7 +16,7 @@ import { displayModes } from "../lib/content";
   const buttons = document.querySelectorAll<HTMLButtonElement>("[data-mode-option]");
 
   function currentMode() {
-    return document.documentElement.getAttribute("data-mode") || "dark";
+    return document.documentElement.getAttribute("data-mode") || "dim";
   }
 
   function syncButtons() {
