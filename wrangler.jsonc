@@ -1,0 +1,13 @@
+{
+  "name": "nogoodcinema-site",
+  // Set this to today's date
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./dist",
+    // Astro writes folder index files (blog/index.html). Drop trailing slashes
+    // so /blog matches this site's trailingSlash: "never" canonical URLs.
+    "html_handling": "drop-trailing-slash",
+    // Serve src/pages/404.astro (dist/404.html) for unmatched routes.
+    "not_found_handling": "404-page"
+  }
+}
