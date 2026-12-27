@@ -22,6 +22,8 @@ const minutes = readingTime(post.body ?? "");
   description={post.data.description}
   path={`/blog/${post.id}`}
   ogType="article"
+  image={post.data.image}
+  imageAlt={post.data.imageAlt ?? post.data.title}
 >
   <article class="site-shell grid gap-6 py-12">
     <p class="muted text-sm">

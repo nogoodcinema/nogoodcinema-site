@@ -169,6 +169,28 @@ a {
   color: var(--text);
 }
 
+.prose-ngc img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: min(42rem, 78vh);
+  height: auto;
+  margin: 1.25rem auto 0.4rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+}
+
+.prose-ngc p:has(> img) {
+  margin: 0;
+}
+
+.prose-ngc p:has(> em:only-child) {
+  margin-top: 0.35rem;
+  margin-bottom: 1.2rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .theme-pill {
   display: inline-flex;
   align-items: center;
