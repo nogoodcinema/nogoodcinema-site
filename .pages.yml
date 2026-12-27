@@ -299,6 +299,13 @@ content:
         label: YouTube video ID
         type: string
         description: Optional. Paste only the ID, for example dQw4w9WgXcQ.
+      - name: image
+        label: Thumbnail image
+        type: string
+        description: Optional site path, for example /images/room-front.jpg
+      - name: imageAlt
+        label: Thumbnail alt text
+        type: string
       - name: featured
         type: boolean
       - name: draft

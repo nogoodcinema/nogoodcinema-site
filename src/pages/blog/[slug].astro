@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { formatDate, readingTime, site } from "../../lib/content";
+import { defaultBlogPhoto } from "../../lib/photos";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -28,6 +29,13 @@ const minutes = readingTime(post.body ?? "");
     </p>
     <h1 class="display max-w-4xl text-4xl md:text-5xl">{post.data.title}</h1>
     <p class="muted max-w-3xl text-lg">{post.data.description}</p>
+    <img
+      class="photo-frame card max-h-[28rem] object-cover"
+      src={post.data.image || defaultBlogPhoto.src}
+      alt={post.data.imageAlt || defaultBlogPhoto.alt}
+      width="1400"
+      height="1050"
+    />
     <div class="flex flex-wrap gap-2">
       {post.data.tags.map((tag) => (
         <span class="rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold">{tag}</span>

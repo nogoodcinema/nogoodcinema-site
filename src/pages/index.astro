@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { formatDate, links, readingTime, site } from "../lib/content";
+import { defaultBlogPhoto, photos, referenceRoomPhotos, roomPhotoGrid } from "../lib/photos";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -9,8 +10,8 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 ---
 
 <BaseLayout title={site.siteName} description={site.description} path="/">
-  <section class="site-shell grid gap-8 py-14 md:grid-cols-[1.3fr_0.7fr] md:items-center">
-    <div class="grid gap-5">
+  <section class="site-shell grid gap-8 py-14 md:grid-cols-[1.15fr_0.85fr] md:items-center">
+    <div class="order-2 grid gap-5 md:order-1">
       <p class="text-sm font-bold uppercase tracking-[0.18em] text-[var(--accent)]">{site.heroEyebrow}</p>
       <h1 class="display text-5xl leading-[0.95] md:text-7xl">{site.heroTitle}</h1>
       <p class="muted max-w-2xl text-lg">{site.heroLead}</p>
@@ -18,14 +19,62 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
         <a class="btn btn-primary" href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">{site.ctaYoutube}</a>
         <a class="btn btn-accent" href="/consulting">{site.ctaConsult}</a>
         <a class="btn btn-ghost" href="/gear">{site.ctaGear}</a>
+        <a class="btn btn-ghost" href="/tools">Free toolkit</a>
       </div>
     </div>
-    <aside class="card grid gap-3 p-6">
-      <p class="text-sm font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Reference room</p>
-      <p class="display text-3xl">{site.referenceRoom.dimensions}</p>
-      <p class="muted">{site.referenceRoom.layout} · dark-room projector cinema in regional Australia</p>
-      <a class="btn btn-ghost" href="#reference-room">See the gear I rely on</a>
+    <aside class="card order-1 overflow-hidden md:order-2">
+      <img
+        class="photo-frame hero-photo"
+        src={photos.ogHero.src}
+        alt={photos.ogHero.alt}
+        width={photos.ogHero.width}
+        height={photos.ogHero.height}
+      />
+      <div class="grid gap-3 p-6">
+        <p class="text-sm font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Reference room</p>
+        <p class="display text-3xl">{site.referenceRoom.dimensions}</p>
+        <p class="muted">{site.referenceRoom.layout} · dark-room projector cinema in regional Australia</p>
+        <a class="btn btn-ghost" href="#reference-room">See the gear I rely on</a>
+      </div>
     </aside>
+  </section>
+
+  <section class="site-shell grid gap-5 py-8" id="inside-the-room">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Real photos from the room</p>
+        <h2 class="display mt-2 text-3xl">Inside the Reference Room & Featured Gear</h2>
+        <p class="muted mt-2 max-w-3xl">
+          These are Ash's own shots of the 9.2.6 cinema: projector, AVR, behind-the-screen LCRs, handmade acoustics, and the PC that lives in the dark.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a class="text-[var(--accent)]" href="/gear">Featured gear</a>
+        <a class="text-[var(--accent)]" href="/blog">Room notes</a>
+        <a class="text-[var(--accent)]" href="/tools">Free toolkit</a>
+      </div>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        roomPhotoGrid.map((photo) => (
+          <a class="card photo-tile" href={photo.href}>
+            <img
+              class="photo-frame"
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              loading="lazy"
+            />
+            <div class="photo-caption">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{photo.kicker}</p>
+              <h3 class="text-lg font-bold">{photo.title}</h3>
+              <p class="muted text-sm">{photo.caption}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
   </section>
 
   <section class="site-shell grid gap-5 py-8" id="quick-links">
@@ -64,15 +113,29 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
     </div>
     <div class="grid gap-4">
       {
-        posts.map((post) => (
-          <a class="card grid gap-2 p-6 no-underline" href={`/blog/${post.id}`}>
-            <p class="muted text-sm">
-              {formatDate(post.data.pubDate)} · {readingTime(post.body ?? "")} min read
-            </p>
-            <h3 class="display text-2xl">{post.data.title}</h3>
-            <p class="muted">{post.data.description}</p>
-          </a>
-        ))
+        posts.map((post) => {
+          const imageSrc = post.data.image || defaultBlogPhoto.src;
+          const imageAlt = post.data.imageAlt || defaultBlogPhoto.alt;
+          return (
+            <a class="card blog-card" href={`/blog/${post.id}`}>
+              <img
+                class="photo-frame"
+                src={imageSrc}
+                alt={imageAlt}
+                width="1400"
+                height="1050"
+                loading="lazy"
+              />
+              <div class="grid gap-2 p-6">
+                <p class="muted text-sm">
+                  {formatDate(post.data.pubDate)} · {readingTime(post.body ?? "")} min read
+                </p>
+                <h3 class="display text-2xl">{post.data.title}</h3>
+                <p class="muted">{post.data.description}</p>
+              </div>
+            </a>
+          );
+        })
       }
     </div>
   </section>
@@ -82,20 +145,36 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
       <h2 class="display text-3xl">{site.referenceRoom.heading}</h2>
       <p class="muted mt-2 max-w-3xl">{site.referenceRoom.intro}</p>
     </div>
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="grid items-start gap-4 md:grid-cols-2">
       {
-        site.referenceRoom.items.map((item) => (
-          <article class="card grid gap-2 p-5">
-            <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{item.role}</p>
-            <h3 class="text-xl font-bold">{item.name}</h3>
-            <p class="muted">{item.detail}</p>
-            {"ctaUrl" in item && item.ctaUrl && (
-              <a class="btn btn-accent mt-2 w-fit" href={item.ctaUrl} target="_blank" rel="noopener noreferrer">
-                {item.ctaLabel}
-              </a>
-            )}
-          </article>
-        ))
+        site.referenceRoom.items.map((item) => {
+          const photo = referenceRoomPhotos[item.name];
+          return (
+            <article class="card overflow-hidden">
+              {photo && (
+                <img
+                  class="photo-frame aspect-[16/10]"
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                />
+              )}
+              <div class="grid gap-2 p-5">
+                <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{item.role}</p>
+                <h3 class="text-xl font-bold">{item.name}</h3>
+                <p class="muted">{item.detail}</p>
+                {photo && <p class="muted text-sm">{photo.caption}</p>}
+                {"ctaUrl" in item && item.ctaUrl && (
+                  <a class="btn btn-accent mt-2 w-fit" href={item.ctaUrl} target="_blank" rel="noopener noreferrer">
+                    {item.ctaLabel}
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })
       }
     </div>
   </section>
