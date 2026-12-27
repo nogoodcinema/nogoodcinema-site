@@ -32,7 +32,7 @@ const minutes = readingTime(post.body ?? "");
     <h1 class="display max-w-4xl text-4xl md:text-5xl">{post.data.title}</h1>
     <p class="muted max-w-3xl text-lg">{post.data.description}</p>
     <img
-      class="photo-frame card max-h-[28rem] object-cover"
+      class="mx-auto block max-h-[28rem] w-auto max-w-full rounded-[1.15rem] border border-[var(--border)] object-contain"
       src={post.data.image || defaultBlogPhoto.src}
       alt={post.data.imageAlt || defaultBlogPhoto.alt}
       width="1400"
