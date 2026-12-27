@@ -1,6 +1,6 @@
 # No, Good Cinema
 
-Production static site for [nogoodcinema.com](https://nogoodcinema.com). Built with Astro, hosted at **$0 on Cloudflare Pages**, and edited visually in **Pages CMS**. No paid backend and no server runtime.
+Production static site for [nogoodcinema.com](https://nogoodcinema.com). Built with Astro, hosted at **$0 on Cloudflare Workers Static Assets**, and edited visually in **Pages CMS**. No paid backend and no server runtime.
 
 Ash can change copy, links, gear, consulting tiers, blog posts, and the default colour theme without touching HTML or CSS.
 
@@ -18,21 +18,30 @@ npm run preview  # serve dist/ locally
 
 Node 22 or newer is required.
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-Connect this GitHub repository (`nogoodcinema/nogoodcinema-site`) in Cloudflare Pages.
+This is a fully static Astro site. [`wrangler.jsonc`](wrangler.jsonc) publishes the `./dist` build with Workers Static Assets. There is no Worker script and no `@astrojs/cloudflare` adapter.
+
+Connect this GitHub repository (`nogoodcinema/nogoodcinema-site`) in the Cloudflare dashboard:
+
+1. Open **Workers & Pages**.
+2. Select **+ Create application**.
+3. Choose **From Git repository**, then **Continue with GitHub**.
+4. Select `nogoodcinema/nogoodcinema-site`.
+
+Use these build settings:
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | Astro |
+| Project name | `nogoodcinema-site` |
+| Production branch | `main` |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
 | Root directory | `/` |
-| Node.js version | `22` |
 
-Production branch: `main`. After the first deploy, add the custom domain `nogoodcinema.com` (and `www` if you want it) in the Pages project.
+The project name must match `"name"` in `wrangler.jsonc`. After the first deploy, open **Settings → Domains & Routes → Add → Custom domain** and add `nogoodcinema.com` (and `www` if you want it).
 
-Cloudflare Pages rebuilds automatically when `main` changes, including commits saved from Pages CMS.
+Cloudflare rebuilds automatically when `main` changes, including commits saved from Pages CMS.
 
 ## Pages CMS (manual browser editing)
 
@@ -51,7 +60,7 @@ Editable content:
 | Consulting tiers & questionnaire copy | `src/data/consulting.json` |
 | Blog posts | `src/content/blog/*.md` |
 
-Saving in Pages CMS commits to GitHub. Cloudflare Pages then rebuilds the live site.
+Saving in Pages CMS commits to GitHub. Cloudflare Workers then rebuilds the live site.
 
 To change the default palette for every visitor, set **Active colour theme** in Site settings to `bourbon-purple`, `midnight-blue`, or `obsidian-amber`. The header and footer pills only preview a palette in that browser.
 
