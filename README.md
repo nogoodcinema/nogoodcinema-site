@@ -66,11 +66,11 @@ To change the default palette for every visitor, set **Active colour theme** in 
 
 ## Site map
 
-- `/` — home hub, quick links, latest posts, reference room
+- `/` — home hub, real room photos, quick links, latest posts, reference room
 - `/blog` and `/blog/[slug]` — Markdown blog
-- `/gear` — Amazon AU affiliate catalog (no Amazon product images)
+- `/gear` — Amazon AU affiliate catalog (no Amazon product images) plus Ash's featured-gear photos
 - `/consulting` — three consulting tiers and the free questionnaire
-- `/tools` — toolkit placeholder until the public launch
+- `/tools` — free home theatre toolkit for desktop and mobile browsers
 
 ## Affiliate and contact notes
 

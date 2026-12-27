@@ -31,12 +31,12 @@
     },
     {
       "id": "toolkit",
-      "title": "Free Home Theatre Toolkit & 3D Room Designer",
-      "description": "Speaker placement, screen size, and room-planning tools. Public launch is coming; the toolkit page is live now.",
+      "title": "Free Home Theatre Toolkit",
+      "description": "Speaker placement, polarity and phantom-centre checks, screen size and throw, and DIY QRD guides. Works in desktop and mobile browsers.",
       "url": "/tools",
       "paid": false,
       "external": false,
-      "badge": "Coming soon"
+      "badge": "Free toolkit"
     },
     {
       "id": "consult",

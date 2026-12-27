@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { formatDate, readingTime, site } from "../../lib/content";
+import { defaultBlogPhoto } from "../../lib/photos";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -23,22 +24,38 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
     </div>
     <div class="grid gap-4">
       {
-        posts.map((post) => (
-          <article class="card grid gap-3 p-6">
-            <p class="muted text-sm">
-              {formatDate(post.data.pubDate)} · {readingTime(post.body ?? "")} min read
-            </p>
-            <h2 class="display text-3xl">
-              <a class="no-underline" href={`/blog/${post.id}`}>{post.data.title}</a>
-            </h2>
-            <p class="muted">{post.data.description}</p>
-            <div class="flex flex-wrap gap-2">
-              {post.data.tags.map((tag) => (
-                <span class="rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold">{tag}</span>
-              ))}
-            </div>
-          </article>
-        ))
+        posts.map((post) => {
+          const imageSrc = post.data.image || defaultBlogPhoto.src;
+          const imageAlt = post.data.imageAlt || defaultBlogPhoto.alt;
+          return (
+            <article class="card blog-card">
+              <a href={`/blog/${post.id}`} class="contents">
+                <img
+                  class="photo-frame"
+                  src={imageSrc}
+                  alt={imageAlt}
+                  width="1400"
+                  height="1050"
+                  loading="lazy"
+                />
+              </a>
+              <div class="grid gap-3 p-6">
+                <p class="muted text-sm">
+                  {formatDate(post.data.pubDate)} · {readingTime(post.body ?? "")} min read
+                </p>
+                <h2 class="display text-3xl">
+                  <a class="no-underline" href={`/blog/${post.id}`}>{post.data.title}</a>
+                </h2>
+                <p class="muted">{post.data.description}</p>
+                <div class="flex flex-wrap gap-2">
+                  {post.data.tags.map((tag) => (
+                    <span class="rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })
       }
     </div>
     <p class="muted text-sm">{site.amazonDisclosure}</p>

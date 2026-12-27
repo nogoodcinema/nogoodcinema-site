@@ -1,21 +1,77 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { photos, toolkitUrl } from "../lib/photos";
+
+const tools = [
+  {
+    title: "Speaker placement",
+    detail: "Lay out ear-level and Atmos speakers against the room you actually have, then check distances before you drill.",
+  },
+  {
+    title: "2-channel polarity & phantom centre",
+    detail: "Play the polarity and phantom-centre checks in the browser so left, right, and centre lock in before movie night.",
+  },
+  {
+    title: "Screen size & throw",
+    detail: "Work out screen size, seating distance, and projector throw without bouncing between spreadsheets.",
+  },
+  {
+    title: "DIY QRD diffuser & absorber guides",
+    detail: "Build notes for quadratic-residue diffusers and absorber panels, using the same handmade approach as the reference room.",
+  },
+];
 ---
 
 <BaseLayout
-  title="Home Theatre Toolkit"
-  description="Free home theatre toolkit and 3D room designer from No, Good Cinema. Public launch coming soon."
+  title="Free Home Theatre Toolkit"
+  description="Free home theatre toolkit for desktop and mobile browsers: speaker placement, polarity checks, screen size and throw, and DIY QRD diffuser guides."
   path="/tools"
 >
-  <section class="site-shell grid gap-5 py-12">
-    <p class="text-sm font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Coming soon</p>
-    <h1 class="display text-4xl md:text-5xl">Free Home Theatre Toolkit & 3D Room Designer</h1>
-    <p class="muted max-w-3xl text-lg">
-      Speaker placement, screen size, and a simple 3D room designer are on the way. Until the public launch, the fastest start is the free questionnaire.
-    </p>
-    <div class="flex flex-wrap gap-3">
-      <a class="btn btn-accent" href="/consulting#questionnaire">Start the free questionnaire</a>
-      <a class="btn btn-ghost" href="/gear">Browse featured gear</a>
+  <section class="site-shell grid gap-8 py-12">
+    <div class="grid gap-8 md:grid-cols-[1.15fr_0.85fr] md:items-center">
+      <div class="grid gap-5">
+        <p class="text-sm font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Free · desktop and mobile browsers</p>
+        <h1 class="display text-4xl md:text-5xl">Free Home Theatre Toolkit</h1>
+        <p class="muted max-w-3xl text-lg">
+          Plan the room in the browser on a laptop or a phone. The toolkit covers speaker placement, a 2-channel polarity and phantom-centre test, screen size and throw, and DIY QRD diffuser and absorber build guides.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a class="btn btn-accent" href={toolkitUrl} target="_blank" rel="noopener noreferrer">Open the free toolkit</a>
+          <a class="btn btn-ghost" href="/consulting#questionnaire">Start the free questionnaire</a>
+          <a class="btn btn-ghost" href="/gear">Browse featured gear</a>
+        </div>
+      </div>
+      <figure class="card overflow-hidden">
+        <img
+          class="photo-frame aspect-[16/10]"
+          src={photos.roomDiffusers.src}
+          alt={photos.roomDiffusers.alt}
+          width={photos.roomDiffusers.width}
+          height={photos.roomDiffusers.height}
+        />
+        <figcaption class="muted px-5 py-4 text-sm">{photos.roomDiffusers.caption}</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      {
+        tools.map((tool) => (
+          <article class="card grid gap-2 p-5">
+            <h2 class="text-xl font-bold">{tool.title}</h2>
+            <p class="muted">{tool.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="card grid gap-4 p-6 md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <h2 class="display text-2xl">Works on the couch or at the desk</h2>
+        <p class="muted mt-2 max-w-2xl">
+          Open the toolkit in Chrome, Safari, or Firefox on desktop or mobile. No install required — just the same free tools, sized for the screen in your hand.
+        </p>
+      </div>
+      <a class="btn btn-primary w-fit" href={toolkitUrl} target="_blank" rel="noopener noreferrer">Launch toolkit</a>
     </div>
   </section>
 </BaseLayout>

@@ -12,6 +12,8 @@ tags:
 draft: false
 featured: true
 youtubeId: ""
+image: "/images/room-front.jpg"
+imageAlt: "Front of the No, Good Cinema room looking toward the wide cinemascope screen, towers, and leather seating."
 ---
 
 *Updated December 26, 2026 — Boxing Day Deal (ends Dec 30)*
