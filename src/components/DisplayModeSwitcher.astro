@@ -1,0 +1,42 @@
+---
+import { displayModes } from "../lib/content";
+---
+
+<div class="theme-pill" role="group" aria-label="Display mode">
+  {
+    displayModes.map((mode) => (
+      <button type="button" data-mode-option={mode.id} aria-pressed="false">
+        {mode.label}
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-mode-option]");
+
+  function currentMode() {
+    return document.documentElement.getAttribute("data-mode") || "dim";
+  }
+
+  function syncButtons() {
+    const mode = currentMode();
+    buttons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.modeOption === mode));
+    });
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const next = button.dataset.modeOption;
+      if (!next) return;
+      document.documentElement.setAttribute("data-mode", next);
+      localStorage.setItem("ngc-display-mode", next);
+      const colorScheme = document.querySelector('meta[name="color-scheme"]');
+      if (colorScheme) colorScheme.setAttribute("content", next === "light" ? "light" : "dark");
+      syncButtons();
+    });
+  });
+
+  syncButtons();
+</script>

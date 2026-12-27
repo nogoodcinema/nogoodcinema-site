@@ -1,6 +1,6 @@
 ---
 import { site } from "../lib/content";
-import ThemeSwitcher from "./ThemeSwitcher.astro";
+import DisplayControls from "./DisplayControls.astro";
 ---
 
 <footer class="mt-16 border-t border-[var(--border)] py-10">
@@ -32,8 +32,8 @@ import ThemeSwitcher from "./ThemeSwitcher.astro";
         <a class="text-[var(--accent)]" href="/consulting">Consulting</a>
       </p>
       <div class="pt-2">
-        <p class="muted mb-2 text-xs uppercase tracking-[0.16em]">Theme preview</p>
-        <ThemeSwitcher />
+        <p class="muted mb-2 text-xs uppercase tracking-[0.16em]">Display</p>
+        <DisplayControls />
       </div>
     </div>
   </div>

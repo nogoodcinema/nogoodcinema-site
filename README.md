@@ -64,6 +64,8 @@ Saving in Pages CMS commits to GitHub. Cloudflare Workers then rebuilds the live
 
 To change the default palette for every visitor, set **Active colour theme** in Site settings to `bourbon-purple`, `midnight-blue`, or `obsidian-amber`. The header and footer pills only preview a palette in that browser.
 
+Display mode defaults to Dim for every new visitor and does not follow the system preference. Visitors can switch to Dark or Light; that choice is stored in the browser.
+
 ## Site map
 
 - `/` — home hub, real room photos, quick links, latest posts, reference room
@@ -88,3 +90,11 @@ To change the default palette for every visitor, set **Active colour theme** in 
 - `obsidian-amber`: espresso, tungsten amber, plum
 
 Green is not used as a brand or accent colour.
+
+## Display modes
+
+- `dim` (default): a softer, slightly lighter dark background
+- `dark`: the original cinema look
+- `light`: a clean light background with dark text
+
+Each display mode works with each colour theme.
