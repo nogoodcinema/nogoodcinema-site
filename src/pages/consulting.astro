@@ -39,26 +39,28 @@ import { consulting, site } from "../lib/content";
         <p class="muted mt-2">{consulting.questionnaire.intro}</p>
       </div>
 
-      <form class="grid gap-4" action={consulting.formAction} method="POST">
+      <form class="grid gap-4" id="consulting-questionnaire" action={consulting.formAction} method="POST">
         <input type="hidden" name="_subject" value={consulting.formSubject} />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_url" value="https://nogoodcinema.com/consulting" />
+        <input type="hidden" name="_next" value="https://nogoodcinema.com/consulting/thanks" />
         <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
 
         <div class="grid gap-4 md:grid-cols-2">
           <label>
             Name
-            <input type="text" name="name" required autocomplete="name" />
+            <input type="text" name="name" required maxlength="120" autocomplete="name" />
           </label>
           <label>
             Email
-            <input type="email" name="email" required autocomplete="email" />
+            <input type="email" name="email" required maxlength="254" autocomplete="email" />
           </label>
         </div>
 
         <label>
           Location / Country
-          <input type="text" name="location" required placeholder="e.g. Regional Victoria, Australia" />
+          <input type="text" name="location" required maxlength="160" placeholder="e.g. Regional Victoria, Australia" />
         </label>
 
         <fieldset class="grid gap-3">
@@ -66,22 +68,22 @@ import { consulting, site } from "../lib/content";
           <div class="grid gap-3 md:grid-cols-3">
             <label>
               Length
-              <input type="text" name="room_length" required placeholder="6.0m" />
+              <input type="text" name="room_length" required maxlength="40" placeholder="6.0m" />
             </label>
             <label>
               Width
-              <input type="text" name="room_width" required placeholder="4.0m" />
+              <input type="text" name="room_width" required maxlength="40" placeholder="4.0m" />
             </label>
             <label>
               Height
-              <input type="text" name="room_height" required placeholder="2.4m" />
+              <input type="text" name="room_height" required maxlength="40" placeholder="2.4m" />
             </label>
           </div>
         </fieldset>
 
         <label>
           Current / Planned Setup
-          <textarea name="setup" rows="4" required placeholder="Speakers, AVR, projector or TV, seating, and what you already own."></textarea>
+          <textarea name="setup" rows="4" required maxlength="4000" placeholder="Speakers, AVR, projector or TV, seating, and what you already own."></textarea>
         </label>
 
         <label>
@@ -94,11 +96,54 @@ import { consulting, site } from "../lib/content";
 
         <label>
           Biggest Goal / Challenge
-          <textarea name="goal" rows="4" required placeholder="Atmos music, movie night, a first projector, neighbour noise, budget limits…"></textarea>
+          <textarea name="goal" rows="4" required maxlength="4000" placeholder="Atmos music, movie night, a first projector, neighbour noise, budget limits…"></textarea>
         </label>
 
         <button class="btn btn-accent w-fit" type="submit">{consulting.questionnaire.submitLabel}</button>
       </form>
+
+      <script is:inline>
+        const form = document.getElementById("consulting-questionnaire");
+        if (form instanceof HTMLFormElement) {
+          let submitting = false;
+          form.addEventListener("submit", async (event) => {
+            if (submitting) return;
+            event.preventDefault();
+            submitting = true;
+
+            const submitButton = form.querySelector('button[type="submit"]');
+            if (submitButton instanceof HTMLButtonElement) submitButton.disabled = true;
+
+            const confirmationData = new FormData();
+            for (const field of ["name", "email", "location", "room_length", "room_width", "room_height", "setup", "budget", "goal", "_honey"]) {
+              const value = form.elements.namedItem(field);
+              if (value instanceof HTMLInputElement || value instanceof HTMLTextAreaElement || value instanceof HTMLSelectElement) {
+                confirmationData.set(field, value.value);
+              }
+            }
+            const submissionId =
+              typeof crypto.randomUUID === "function"
+                ? crypto.randomUUID()
+                : `sub_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+            confirmationData.set("submission_id", submissionId);
+
+            try {
+              await Promise.race([
+                fetch("/api/consulting-confirmation", {
+                  method: "POST",
+                  body: confirmationData,
+                  credentials: "same-origin",
+                }),
+                new Promise((resolve) => setTimeout(resolve, 4000)),
+              ]);
+            } catch {
+              // FormSubmit still delivers the questionnaire if confirmation mail fails.
+            }
+
+            HTMLFormElement.prototype.submit.call(form);
+          });
+        }
+      </script>
 
       <p class="muted break-words">
         {consulting.questionnaire.fallbackLabel}{" "}

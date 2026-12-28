@@ -1,6 +1,6 @@
 # No, Good Cinema
 
-Production static site for [nogoodcinema.com](https://nogoodcinema.com). Built with Astro, hosted at **$0 on Cloudflare Workers Static Assets**, and edited visually in **Pages CMS**. No paid backend and no server runtime.
+Production static site for [nogoodcinema.com](https://nogoodcinema.com). Built with Astro, hosted at **$0 on Cloudflare Workers Static Assets**, and edited visually in **Pages CMS**. The consulting questionnaire still delivers to the owner through FormSubmit. A small Worker script sends the visitor a confirmation email through Resend.
 
 Ash can change copy, links, gear, consulting tiers, blog posts, and the default colour theme without touching HTML or CSS.
 
@@ -14,13 +14,16 @@ npm run dev
 ```bash
 npm run build    # writes the static site to dist/
 npm run preview  # serve dist/ locally
+npm test         # Worker confirmation-handler tests with a mocked Resend call
 ```
 
 Node 22 or newer is required.
 
 ## Cloudflare Workers
 
-This is a fully static Astro site. [`wrangler.jsonc`](wrangler.jsonc) publishes the `./dist` build with Workers Static Assets. There is no Worker script and no `@astrojs/cloudflare` adapter.
+This is a static Astro site with one Worker route. [`wrangler.jsonc`](wrangler.jsonc) publishes the `./dist` build with Workers Static Assets and runs [`worker/index.js`](worker/index.js) for `/api/*`. There is no `@astrojs/cloudflare` adapter.
+
+The Worker name is `nogoodcinema-site`.
 
 Connect this GitHub repository (`nogoodcinema/nogoodcinema-site`) in the Cloudflare dashboard:
 
@@ -42,6 +45,20 @@ Use these build settings:
 The project name must match `"name"` in `wrangler.jsonc`. After the first deploy, open **Settings → Domains & Routes → Add → Custom domain** and add `nogoodcinema.com` (and `www` if you want it).
 
 Cloudflare rebuilds automatically when `main` changes, including commits saved from Pages CMS.
+
+### Confirmation email secret
+
+The questionnaire confirmation email is sent with the Resend HTTP API. The API key must live only as a Cloudflare Worker secret named `RESEND_API_KEY`. Do not put the key in the repository, Wrangler vars, or browser code.
+
+After the Worker is deployed:
+
+1. Open **Workers & Pages**.
+2. Select the `nogoodcinema-site` Worker.
+3. Open **Settings → Variables and Secrets**.
+4. Add a **Secret** named `RESEND_API_KEY` with a Resend API key that can send from `nogoodcinema.com`.
+5. Deploy that secret change if the dashboard asks.
+
+`wrangler deploy` keeps existing Worker secrets. A later Git rebuild will not wipe `RESEND_API_KEY`. If the secret is missing, or Resend is unavailable, the questionnaire still submits through FormSubmit and the visitor still reaches the thank-you page.
 
 ## Pages CMS (manual browser editing)
 
@@ -80,7 +97,8 @@ Display mode defaults to Dim for every new visitor and does not follow the syste
 - The site footer and `/gear` show: **As an Amazon Associate I earn from qualifying purchases.**
 - Do not hotlink or scrape Amazon product images.
 - Hello Atmos is a general Dolby Atmos reference catalogue, not an Amazon Music search tool.
-- Questionnaire submissions go to `https://formsubmit.co/sales@nogoodcinema.com`. The first FormSubmit delivery may ask Ash to confirm the inbox.
+- Questionnaire submissions still go to `https://formsubmit.co/sales@nogoodcinema.com`. The form pins `_url` to `https://nogoodcinema.com/consulting` so submissions from `www` are not held for a fresh FormSubmit activation. After submit, visitors land on `/consulting/thanks`.
+- The site also posts the known questionnaire fields to `/api/consulting-confirmation`. That Worker route emails the visitor a confirmation from `No, Good Cinema <sales@nogoodcinema.com>` with reply-to `sales@`. The first FormSubmit delivery may ask Ash to confirm the inbox.
 - Public emails: `sales@nogoodcinema.com` and `ash@nogoodcinema.com`.
 
 ## Colour themes

@@ -13,6 +13,8 @@ npm-debug.log*
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
 
 # macOS / editor
 .DS_Store
