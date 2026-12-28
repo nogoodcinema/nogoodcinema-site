@@ -44,6 +44,40 @@ export function formatDate(date: Date): string {
   }).format(date);
 }
 
+export function youtubeIdOf(value: string | null | undefined): string | undefined {
+  const id = value?.trim();
+  return id ? id : undefined;
+}
+
+type BlogPostLike = {
+  id: string;
+  data: {
+    pubDate: Date;
+    updatedDate?: Date;
+    youtubeId?: string | null;
+  };
+};
+
+export function compareBlogPosts(a: BlogPostLike, b: BlogPostLike): number {
+  const pubDiff = b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+  if (pubDiff !== 0) return pubDiff;
+
+  const aUpdated = (a.data.updatedDate ?? a.data.pubDate).valueOf();
+  const bUpdated = (b.data.updatedDate ?? b.data.pubDate).valueOf();
+  const updatedDiff = bUpdated - aUpdated;
+  if (updatedDiff !== 0) return updatedDiff;
+
+  return a.id.localeCompare(b.id);
+}
+
+export function sortBlogPosts<T extends BlogPostLike>(posts: T[]): T[] {
+  return [...posts].sort(compareBlogPosts);
+}
+
+export function latestYoutubePost<T extends BlogPostLike>(posts: T[]): T | undefined {
+  return sortBlogPosts(posts).find((post) => youtubeIdOf(post.data.youtubeId));
+}
+
 export function activeGearMarket() {
   return (
     gear.markets.find((market) => market.id === gear.activeMarket) ?? gear.markets[0]

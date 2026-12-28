@@ -1,12 +1,13 @@
 ---
 import { getCollection } from "astro:content";
+import YoutubeEmbed from "../components/YoutubeEmbed.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { formatDate, links, readingTime, site } from "../lib/content";
+import { formatDate, latestYoutubePost, links, readingTime, site, sortBlogPosts, youtubeIdOf } from "../lib/content";
 import { defaultBlogPhoto, photos, referenceRoomPhotos, roomPhotoGrid } from "../lib/photos";
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = sortBlogPosts(await getCollection("blog", ({ data }) => !data.draft));
+const featuredVideoPost = latestYoutubePost(posts);
+const featuredYoutubeId = featuredVideoPost ? youtubeIdOf(featuredVideoPost.data.youtubeId) : undefined;
 ---
 
 <BaseLayout title={site.siteName} description={site.description} path="/">
@@ -38,6 +39,20 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
       </div>
     </aside>
   </section>
+
+  {
+    featuredVideoPost && featuredYoutubeId && (
+      <section class="site-shell grid gap-6 py-8 md:grid-cols-[1.2fr_0.8fr] md:items-center" id="featured-video">
+        <YoutubeEmbed youtubeId={featuredYoutubeId} title={featuredVideoPost.data.title} />
+        <div class="grid gap-4">
+          <p class="text-sm font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Featured video</p>
+          <h2 class="display text-3xl md:text-4xl">{featuredVideoPost.data.title}</h2>
+          <p class="muted text-lg">{featuredVideoPost.data.description}</p>
+          <a class="btn btn-accent w-fit" href={`/blog/${featuredVideoPost.id}`}>Read the article</a>
+        </div>
+      </section>
+    )
+  }
 
   <section class="site-shell grid gap-5 py-8" id="inside-the-room">
     <div class="flex flex-wrap items-end justify-between gap-4">
