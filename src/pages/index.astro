@@ -131,14 +131,15 @@ const featuredYoutubeId = featuredVideoPost ? youtubeIdOf(featuredVideoPost.data
         posts.map((post) => {
           const imageSrc = post.data.image || defaultBlogPhoto.src;
           const imageAlt = post.data.imageAlt || defaultBlogPhoto.alt;
+          const isVideoPost = Boolean(youtubeIdOf(post.data.youtubeId));
           return (
-            <a class="card blog-card" href={`/blog/${post.id}`}>
+            <a class:list={["card", "blog-card", isVideoPost && "blog-card-video"]} href={`/blog/${post.id}`}>
               <img
                 class="photo-frame"
                 src={imageSrc}
                 alt={imageAlt}
-                width="1400"
-                height="1050"
+                width={isVideoPost ? "1280" : "1400"}
+                height={isVideoPost ? "720" : "1050"}
                 loading="lazy"
               />
               <div class="grid gap-2 p-6">
