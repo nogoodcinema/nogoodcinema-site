@@ -95,11 +95,9 @@ The earnings screen shows **$274.39 in total earnings**: **$288.41** from export
 
 ### See if you can save money on your power bill with Amber
 
-If you're curious about Amber, you can sign up with my referral link: [mates.amber.com.au/Y85CLHA4](https://mates.amber.com.au/Y85CLHA4)
+If you're curious about Amber, you can [check out Amber here](https://mates.amber.com.au/Y85CLHA4).
 
-Referral code: **Y85CLHA4**
-
-Under [Amber's referral terms](https://www.amber.com.au/terms-and-conditions/amber-customer-referrals-program), eligible new customers get $10 off their bill each month for 12 months, and I get the same.
+Under [Amber's referral terms](https://www.amber.com.au/terms-and-conditions/amber-customer-referrals-program), eligible new customers who sign up through that link get $10 off their bill each month for 12 months, and I get the same.
 
 ## Who Installed It
 
