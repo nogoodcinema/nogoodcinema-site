@@ -11,6 +11,7 @@ interface Props {
   ogType?: string;
   image?: string;
   imageAlt?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   ogType = "website",
   image,
   imageAlt,
+  noindex = false,
 } = Astro.props;
 
 const defaultTheme = isThemeId(site.defaultTheme) ? site.defaultTheme : "bourbon-purple";
@@ -64,6 +66,7 @@ const usingDefaultOgImage = ogImage === defaultOgImage;
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />

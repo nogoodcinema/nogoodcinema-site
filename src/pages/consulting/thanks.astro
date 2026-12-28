@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { site } from "../../lib/content";
+---
+
+<BaseLayout
+  title="Questionnaire received"
+  description="Thanks for sending the No, Good Cinema home theatre questionnaire."
+  path="/consulting/thanks"
+  noindex={true}
+>
+  <section class="site-shell grid gap-6 py-16">
+    <div class="card grid max-w-3xl gap-4 p-6 md:p-8">
+      <p class="text-sm font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Questionnaire received</p>
+      <h1 class="display text-4xl md:text-5xl">Thanks, that's come through</h1>
+      <p class="muted text-lg">
+        Your home theatre questionnaire has been submitted. We'll get back to you from {site.salesEmail}.
+        If a confirmation email does not arrive, check spam or junk, then write to us if you need to add anything.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="/consulting">Back to consulting</a>
+        <a class="btn btn-ghost" href="/">Home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

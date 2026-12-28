@@ -1,13 +1,29 @@
 {
   "name": "nogoodcinema-site",
+  "main": "worker/index.js",
   // Set this to today's date
   "compatibility_date": "2026-12-27",
+  // Keep dashboard variables if they exist. Secrets such as RESEND_API_KEY
+  // are never stored here and are preserved across wrangler deploy.
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // Astro writes folder index files (blog/index.html). Drop trailing slashes
     // so /blog matches this site's trailingSlash: "never" canonical URLs.
     "html_handling": "drop-trailing-slash",
     // Serve src/pages/404.astro (dist/404.html) for unmatched routes.
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "ratelimits": [
+    {
+      "name": "CONSULTING_RATE_LIMITER",
+      "namespace_id": "7148",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ]
 }
