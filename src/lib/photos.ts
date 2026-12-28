@@ -73,6 +73,7 @@ export const featuredGearPhotos = [
     role: "Projector",
     name: "Valerion VisionMaster Max",
     detail: "Real-room projector testing on the large scope screen, including throw, contrast, HDR, and fan noise from the seats.",
+    href: "/blog/valerion-visionmaster-max",
     wide: false,
   },
   {

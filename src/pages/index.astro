@@ -167,7 +167,12 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
                 <p class="muted">{item.detail}</p>
                 {photo && <p class="muted text-sm">{photo.caption}</p>}
                 {"ctaUrl" in item && item.ctaUrl && (
-                  <a class="btn btn-accent mt-2 w-fit" href={item.ctaUrl} target="_blank" rel="noopener noreferrer">
+                  <a
+                    class="btn btn-accent mt-2 w-fit"
+                    href={item.ctaUrl}
+                    target={item.ctaUrl.startsWith("/") ? undefined : "_blank"}
+                    rel={item.ctaUrl.startsWith("/") ? undefined : "noopener noreferrer"}
+                  >
                     {item.ctaLabel}
                   </a>
                 )}

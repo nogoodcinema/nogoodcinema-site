@@ -213,6 +213,10 @@ content:
                 type: boolean
               - name: paid
                 type: boolean
+              - name: storyUrl
+                label: Story URL
+                type: string
+                description: Optional internal post path, for example /blog/valerion-visionmaster-max. Shows a Read more link on the gear card.
 
   - name: consulting
     label: Consulting
