@@ -541,6 +541,34 @@
           "availability": "available",
           "featured": false,
           "paid": true
+        },
+        {
+          "id": "sigenergy-sigenstor-solar-battery",
+          "market": "AU",
+          "category": "Solar, Battery & Backup Power",
+          "name": "Sigenergy SigenStor Solar, Battery and Bidirectional EV Charging",
+          "asin": "",
+          "url": "/blog/sigenergy-solar-house-ups",
+          "commissionTier": "No paid link",
+          "videoTieIn": "The solar and battery setup that turns my whole house into a UPS, so the cinema keeps running when the grid drops out.",
+          "note": "19 kW solar, 40 kWh batteries, 30 kW three-phase inverter, 25 kW bidirectional EV charger. See the blog post for the story and figures.",
+          "availability": "available",
+          "featured": false,
+          "paid": false
+        },
+        {
+          "id": "amber-electric-wholesale",
+          "market": "AU",
+          "category": "Solar, Battery & Backup Power",
+          "name": "Amber Electric (wholesale electricity pricing)",
+          "asin": "",
+          "url": "/blog/sigenergy-solar-house-ups",
+          "commissionTier": "No paid link",
+          "videoTieIn": "The electricity plan behind my solar and battery exports. Wholesale prices can spike, but they can also go against you.",
+          "note": "See the blog post for the earnings screenshots and the wholesale-price caveats.",
+          "availability": "available",
+          "featured": false,
+          "paid": false
         }
       ]
     },

@@ -278,12 +278,20 @@ html[data-mode="light"] .card {
 .prose-ngc img {
   display: block;
   width: auto;
-  max-width: 100%;
-  max-height: min(42rem, 78vh);
+  max-width: min(100%, 42rem);
+  max-height: min(32rem, 70vh);
   height: auto;
   margin: 1.25rem auto 0.4rem;
   border-radius: 1rem;
   border: 1px solid var(--border);
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .prose-ngc img {
+    max-width: 100%;
+    max-height: min(28rem, 68vh);
+  }
 }
 
 .prose-ngc p:has(> img) {

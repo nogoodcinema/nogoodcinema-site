@@ -49,3 +49,23 @@ export function activeGearMarket() {
     gear.markets.find((market) => market.id === gear.activeMarket) ?? gear.markets[0]
   );
 }
+
+type GearProduct = {
+  url: string;
+  paid?: boolean;
+  availability?: string;
+};
+
+export function isPaidGearProduct(product: GearProduct): boolean {
+  if (typeof product.paid === "boolean") return product.paid;
+  return /amazon\./i.test(product.url);
+}
+
+export function isInternalGearUrl(url: string): boolean {
+  return url.startsWith("/");
+}
+
+export function gearProductCtaLabel(product: GearProduct): string {
+  if (!isPaidGearProduct(product)) return "Read the story";
+  return product.availability === "unavailable" ? "Check Amazon AU listing" : "View on Amazon AU";
+}
