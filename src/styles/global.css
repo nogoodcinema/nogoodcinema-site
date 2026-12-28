@@ -507,36 +507,29 @@ label {
 }
 
 .blog-card img {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .blog-card-video img {
-  aspect-ratio: 16 / 9;
   object-fit: contain;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .blog-card {
-    grid-template-columns: minmax(12rem, 16.5rem) 1fr;
+    grid-template-columns: 36rem minmax(0, 1fr);
     align-items: stretch;
   }
 
   .blog-card img {
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 11rem;
-  }
-
-  .blog-card-video {
-    grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr);
-    align-items: center;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    align-self: start;
+    object-fit: cover;
   }
 
   .blog-card-video img {
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 16 / 9;
     object-fit: contain;
   }
 }
