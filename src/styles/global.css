@@ -257,6 +257,12 @@ html[data-mode="light"] .card {
   margin: 2rem 0 0.7rem;
 }
 
+.prose-ngc h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 1.5rem 0 0.6rem;
+}
+
 .prose-ngc p,
 .prose-ngc li {
   color: var(--text);

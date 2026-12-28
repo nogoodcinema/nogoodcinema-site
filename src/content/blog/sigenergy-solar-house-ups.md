@@ -93,6 +93,12 @@ The earnings screen shows **$274.39 in total earnings**: **$288.41** from export
 
 **The honest bit:** days like that are the exception, not the rule. Wholesale prices are usually far lower, and spikes are occasional. Wholesale pricing also cuts both ways. If your battery sells too much during a spike and you then need to buy power back at a high price, you can lose what you gained. Results depend on your system, your network area and how you manage it, so please don't treat one good day as a typical return.
 
+### See if you can save money on your power bill with Amber
+
+If you're curious about Amber, you can [check out Amber here](https://mates.amber.com.au/Y85CLHA4).
+
+Under [Amber's referral terms](https://www.amber.com.au/terms-and-conditions/amber-customer-referrals-program), eligible new customers who sign up through that link get $10 off their bill each month for 12 months, and I get the same.
+
 ## Who Installed It
 
 Our system was installed by **Jarrod Arentz Electrical** in Swan Hill. They cover Swan Hill, Kerang, Mildura and across Victoria and NSW, and do solar, battery storage and off-grid systems.
@@ -107,4 +113,4 @@ For us, yes. The backup alone has been worth it, and being able to store our own
 
 If you're planning a cinema room and want to talk through power, equipment or layout, the [free consulting questionnaire](/consulting#questionnaire) is a good place to start.
 
-*Disclosure: This post doesn't include any referral links or codes.*
+*Disclosure: This post includes my Amber Electric referral link. If you join Amber with it, we can both receive bill credit under Amber's referral terms.*
