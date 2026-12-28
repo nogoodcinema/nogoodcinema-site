@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
+import YoutubeEmbed from "../../components/YoutubeEmbed.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { formatDate, readingTime, site } from "../../lib/content";
+import { formatDate, readingTime, site, youtubeIdOf } from "../../lib/content";
 import { defaultBlogPhoto } from "../../lib/photos";
 
 export async function getStaticPaths() {
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const minutes = readingTime(post.body ?? "");
+const youtubeId = youtubeIdOf(post.data.youtubeId);
 ---
 
 <BaseLayout
@@ -31,33 +33,24 @@ const minutes = readingTime(post.body ?? "");
     </p>
     <h1 class="display max-w-4xl text-4xl md:text-5xl">{post.data.title}</h1>
     <p class="muted max-w-3xl text-lg">{post.data.description}</p>
-    <img
-      class="mx-auto block max-h-[28rem] w-auto max-w-full rounded-[1.15rem] border border-[var(--border)] object-contain"
-      src={post.data.image || defaultBlogPhoto.src}
-      alt={post.data.imageAlt || defaultBlogPhoto.alt}
-      width="1400"
-      height="1050"
-    />
+    {
+      youtubeId ? (
+        <YoutubeEmbed youtubeId={youtubeId} title={post.data.title} />
+      ) : (
+        <img
+          class="mx-auto block max-h-[28rem] w-auto max-w-full rounded-[1.15rem] border border-[var(--border)] object-contain"
+          src={post.data.image || defaultBlogPhoto.src}
+          alt={post.data.imageAlt || defaultBlogPhoto.alt}
+          width="1400"
+          height="1050"
+        />
+      )
+    }
     <div class="flex flex-wrap gap-2">
       {post.data.tags.map((tag) => (
         <span class="rounded-full border border-[var(--border)] px-3 py-1 text-xs font-bold">{tag}</span>
       ))}
     </div>
-
-    {
-      post.data.youtubeId && (
-        <div class="card overflow-hidden">
-          <iframe
-            class="aspect-video w-full"
-            src={`https://www.youtube-nocookie.com/embed/${post.data.youtubeId}`}
-            title={post.data.title}
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          />
-        </div>
-      )
-    }
 
     <div class="prose-ngc">
       <Content />

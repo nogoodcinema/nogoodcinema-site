@@ -1,12 +1,10 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { formatDate, readingTime, site } from "../../lib/content";
+import { formatDate, readingTime, site, sortBlogPosts } from "../../lib/content";
 import { defaultBlogPhoto } from "../../lib/photos";
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = sortBlogPosts(await getCollection("blog", ({ data }) => !data.draft));
 ---
 
 <BaseLayout
