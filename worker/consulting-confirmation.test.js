@@ -175,7 +175,9 @@ describe("consulting confirmation handler", () => {
     assert.match(body.html, /Alex &lt;script&gt;alert\(&quot;xss&quot;\)&lt;\/script&gt;/);
     assert.doesNotMatch(body.html, /<script>alert/);
     assert.match(body.html, /We'll get back to you/);
+    assert.match(body.html, /Regards,<br \/>Ash<br \/>No, Good Cinema/);
     assert.match(body.text, /Alex <script>alert\("xss"\)<\/script>/);
+    assert.match(body.text, /Regards,\nAsh\nNo, Good Cinema/);
     assert.equal(body.to.length, 1);
     assert.equal(body.cc, undefined);
     assert.equal(body.bcc, undefined);
@@ -218,5 +220,18 @@ describe("confirmation email rendering", () => {
     assert.equal(escapeHtml(`<b>"x"</b>`), "&lt;b&gt;&quot;x&quot;&lt;/b&gt;");
     assert.match(email.html, /&lt;img src=x onerror=alert\(1\)&gt;/);
     assert.doesNotMatch(email.html, /<img src=x/);
+  });
+
+  it("signs off with Regards, Ash above the No, Good Cinema signature", () => {
+    const email = buildConfirmationEmail(VALID_FIELDS);
+
+    assert.match(
+      email.html,
+      /Regards,<br \/>Ash<br \/>No, Good Cinema<br \/>Regional Australian home theatre<br \/><a href="mailto:sales@nogoodcinema.com"/,
+    );
+    assert.match(
+      email.text,
+      /Regards,\nAsh\nNo, Good Cinema\nsales@nogoodcinema.com$/,
+    );
   });
 });

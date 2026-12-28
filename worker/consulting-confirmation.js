@@ -196,7 +196,7 @@ export function buildConfirmationEmail(fields) {
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#fbf7f1;border:1px solid #eadfce;border-radius:12px;">
             ${rows}
           </table>
-          <p style="margin:20px 0 0;font-size:14px;color:#5b4a3a;">No, Good Cinema<br />Regional Australian home theatre<br /><a href="mailto:sales@nogoodcinema.com" style="color:#9a3412;">sales@nogoodcinema.com</a></p>
+          <p style="margin:20px 0 0;font-size:14px;color:#5b4a3a;">Regards,<br />Ash<br />No, Good Cinema<br />Regional Australian home theatre<br /><a href="mailto:sales@nogoodcinema.com" style="color:#9a3412;">sales@nogoodcinema.com</a></p>
         </div>
       </div>
     </div>
@@ -213,6 +213,8 @@ export function buildConfirmationEmail(fields) {
     "Your answers",
     ...QUESTIONNAIRE_FIELDS.map((name) => `${FIELD_LABELS[name]}: ${fields[name]}`),
     "",
+    "Regards,",
+    "Ash",
     "No, Good Cinema",
     "sales@nogoodcinema.com",
   ];
