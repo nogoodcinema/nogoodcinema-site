@@ -1,14 +1,22 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { activeGearMarket, gear, site } from "../lib/content";
+import {
+  activeGearMarket,
+  gear,
+  gearProductCtaLabel,
+  isInternalGearUrl,
+  isPaidGearProduct,
+  site,
+} from "../lib/content";
 import { featuredGearPhotos } from "../lib/photos";
 
 const market = activeGearMarket();
 const categories = [...new Set(market.products.map((product) => product.category))];
 
-function availabilityLabel(value: string) {
-  if (value === "unavailable") return "Check listing — may be unavailable";
-  if (value === "check") return "Re-check availability before buying";
+function availabilityLabel(product: (typeof market.products)[number]) {
+  if (!isPaidGearProduct(product)) return product.note || "See the write-up";
+  if (product.availability === "unavailable") return "Check listing — may be unavailable";
+  if (product.availability === "check") return "Re-check availability before buying";
   return "Verified listing";
 }
 ---
@@ -82,7 +90,7 @@ function availabilityLabel(value: string) {
             class="card grid gap-3 p-5"
             data-gear-card
             data-category={product.category}
-            data-search={`${product.name} ${product.category} ${product.videoTieIn}`.toLowerCase()}
+            data-search={`${product.name} ${product.category} ${product.videoTieIn} ${product.note}`.toLowerCase()}
           >
             <div class="flex items-start justify-between gap-3">
               <div>
@@ -92,16 +100,27 @@ function availabilityLabel(value: string) {
               {product.featured && <span class="rounded-full bg-[var(--primary)] px-2 py-1 text-xs font-bold text-white">Featured</span>}
             </div>
             <p class="muted text-sm">{product.videoTieIn}</p>
-            <p class="text-sm">{availabilityLabel(product.availability)}</p>
-            <a
-              class="btn btn-primary w-fit"
-              href={product.url}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-            >
-              {product.availability === "unavailable" ? "Check Amazon AU listing" : "View on Amazon AU"}{" "}
-              <span class="paid-mark">(paid link)</span>
-            </a>
+            <p class="text-sm">{availabilityLabel(product)}</p>
+            {isPaidGearProduct(product) ? (
+              <a
+                class="btn btn-primary w-fit"
+                href={product.url}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+              >
+                {gearProductCtaLabel(product)}{" "}
+                <span class="paid-mark">(paid link)</span>
+              </a>
+            ) : (
+              <a
+                class="btn btn-primary w-fit"
+                href={product.url}
+                target={isInternalGearUrl(product.url) ? undefined : "_blank"}
+                rel={isInternalGearUrl(product.url) ? undefined : "noopener noreferrer"}
+              >
+                {gearProductCtaLabel(product)}
+              </a>
+            )}
           </article>
         ))
       }
