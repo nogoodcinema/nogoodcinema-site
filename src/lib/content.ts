@@ -54,7 +54,13 @@ type GearProduct = {
   url: string;
   paid?: boolean;
   availability?: string;
+  storyUrl?: string;
 };
+
+export function gearProductStoryUrl(product: GearProduct): string | undefined {
+  const storyUrl = product.storyUrl?.trim();
+  return storyUrl || undefined;
+}
 
 export function isPaidGearProduct(product: GearProduct): boolean {
   if (typeof product.paid === "boolean") return product.paid;

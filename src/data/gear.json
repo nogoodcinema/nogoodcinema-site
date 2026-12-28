@@ -11,6 +11,21 @@
       "storefront": "https://www.amazon.com.au",
       "products": [
         {
+          "id": "valerion-visionmaster-max",
+          "market": "AU",
+          "category": "Projectors",
+          "name": "Valerion VisionMaster Max 4K Laser Projector (3500 ISO Lumens)",
+          "asin": "B0FQNXHVGS",
+          "url": "https://link.amazon/B0b3Wb2si",
+          "commissionTier": "5% (Electronics)",
+          "videoTieIn": "The projector in my cinema room. Read the specs deep dive before you buy.",
+          "note": "Verified listing, available at check.",
+          "availability": "available",
+          "featured": true,
+          "paid": true,
+          "storyUrl": "/blog/valerion-visionmaster-max"
+        },
+        {
           "id": "fire-tv-stick-4k-max",
           "market": "AU",
           "category": "Dolby Atmos Streaming & Music Gear",

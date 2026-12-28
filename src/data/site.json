@@ -31,7 +31,9 @@
       {
         "name": "Valerion VisionMaster Max",
         "role": "Projector",
-        "detail": "Real-room projector testing on a large scope screen, including throw, contrast, HDR, and fan noise from the seats."
+        "detail": "Real-room projector testing on a large scope screen, including throw, contrast, HDR, and fan noise from the seats.",
+        "ctaLabel": "Read the specs deep dive",
+        "ctaUrl": "/blog/valerion-visionmaster-max"
       },
       {
         "name": "Elite Screens 158\" 2.35:1 AT scope screen",
