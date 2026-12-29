@@ -1,0 +1,41 @@
+{
+  "id": "./",
+  "name": "No, Good Cinema — Calibration & Theatre Toolkit",
+  "short_name": "NGC Toolkit",
+  "description": "Home theatre calibration toolkit: mic SPL meter, tone and polarity tests, screen FOV calculator, Dolby Atmos speaker map, and DIY room treatment.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0e0a16",
+  "theme_color": "#0e0a16",
+  "lang": "en-AU",
+  "categories": ["utilities", "entertainment"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
