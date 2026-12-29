@@ -89,7 +89,8 @@ Display mode defaults to Dim for every new visitor and does not follow the syste
 - `/blog` and `/blog/[slug]` — Markdown blog
 - `/gear` — Amazon AU affiliate catalog (no Amazon product images) plus Ash's featured-gear photos
 - `/consulting` — three consulting tiers and the free questionnaire
-- `/tools` — free home theatre toolkit for desktop and mobile browsers
+- `/tools` — free home theatre toolkit landing page
+- `/app/` — Free Cinema Toolkit static app (desktop and mobile browsers)
 
 ## Affiliate and contact notes
 

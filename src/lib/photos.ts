@@ -116,4 +116,4 @@ export const referenceRoomPhotos: Record<string, (typeof photos)[keyof typeof ph
 
 export const defaultBlogPhoto = photos.roomFront;
 
-export const toolkitUrl = "https://cinema-toolkit.apps.grok.bot";
+export const toolkitUrl = "/app/";
