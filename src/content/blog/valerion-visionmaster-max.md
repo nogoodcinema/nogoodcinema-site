@@ -2,7 +2,7 @@
 title: "Valerion VisionMaster Max: Specs Deep Dive for a Real Home Theatre"
 description: "A deeper look at the Valerion VisionMaster Max in my cinema room: the manufacturer's key specs explained in plain English, what to check on throw distance and lens shift, and warranty notes for Australian buyers."
 pubDate: 2026-12-28
-updatedDate: 2026-12-28
+updatedDate: 2026-12-30
 tags:
   - Gear
   - Valerion
@@ -12,8 +12,8 @@ tags:
 draft: false
 featured: true
 youtubeId: ""
-image: "/images/valerion-max.jpg"
-imageAlt: "Valerion VisionMaster Max projector unboxed on the dining table, with Ash's cat sitting on the Valerion box."
+image: "/images/valerion-max-lens-closeup.jpg"
+imageAlt: "Close-up of the ceiling-mounted Valerion VisionMaster Max, showing the lens, front face, and finned side panel in the cinema room."
 ---
 
 The projector in my cinema room is the **Valerion VisionMaster Max**, and I reckon it's one of the best projectors out there. For the money, I think it's great bang for buck. This post is a deeper dive into the specs Valerion publishes for it, and what those specs actually mean when you're planning a home theatre. My full personal review and video are coming later. Don't just take my word for it, let your eyes be the judge.
@@ -21,6 +21,10 @@ The projector in my cinema room is the **Valerion VisionMaster Max**, and I reck
 ## Where It Sits in My Room
 
 My room is a 6.0m × 4.0m × 2.4m dedicated cinema with dark walls, handmade acoustic treatment and a **158" 2.35:1 acoustically transparent scope screen**. The projector hangs from the ceiling at the back of the room. The personal side of how it performs in here, including the scope screen and the Spexman anamorphic lens, is what I'll cover in the review and video.
+
+![Valerion VisionMaster Max hanging from the ceiling mount, with the lens facing the screen and acoustic panels on the wall behind](/images/valerion-max-ceiling-mount.jpg)
+
+*The VisionMaster Max on its ceiling mount at the back of the room.*
 
 ## Key Specs at a Glance
 
