@@ -88,7 +88,7 @@ This is the bit that catches people out, so here's the honest disclaimer.
 - **Throw ratio:** some listings, including the Amazon AU title, say "0.9–2.0X Throw Ratio", but the native lens is **0.9–1.5:1**. The longer throw needs Valerion's optional **external lens**. Valerion's product and comparison pages say that lens gives **1.7–2.0:1**, while the user manual says 1.9–2.0. Either way, if your projector has to sit a long way back from the screen, check whether you'd need that extra lens.
 - **How far back?** Throw ratio is roughly the distance from the lens to the screen divided by the width of the image. Valerion's own example is a 120" image from about 2.39–3.98 m with the native lens. Measure your screen width and the distance you have to work with, then compare.
 - **Lens shift:** the Max has **±105% vertical lens shift**, which is generous. Valerion's help centre confirms it is **vertical only**, with no horizontal lens shift. If the projector can't be centred left-to-right on the screen, you can't slide the image sideways with lens shift.
-- **Scope screens:** a 2.35:1 screen adds another layer, because 16:9 and scope content fill the screen differently.
+- **Scope screens:** a 2.35:1 screen adds another layer, because 16:9 and scope content fill the screen differently. I have a separate guide on [choosing 16:9 or a scope screen](/blog/16-9-or-scope-projector-screen).
 
 If you'd like a hand checking whether a projector will fit your room and screen, the [free consulting questionnaire](/consulting#questionnaire) is a good place to start.
 
