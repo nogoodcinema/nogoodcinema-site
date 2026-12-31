@@ -1,0 +1,326 @@
+---
+const defaults = {
+  cafePrice: 5,
+  extraShotPrice: 0.5,
+  altMilkPrice: 0.5,
+  largePrice: 0.5,
+  extraShot: true,
+  altMilk: true,
+  large: true,
+  cupsPerDay: 1,
+  beansPrice: 70,
+  gramsPerCoffee: 18,
+  extraShotGrams: 9,
+  milkPrice: 5,
+  milkMlSmall: 180,
+  largeMilkMl: 100,
+  machinePrice: 999,
+};
+
+const cafeCost =
+  defaults.cafePrice +
+  (defaults.extraShot ? defaults.extraShotPrice : 0) +
+  (defaults.altMilk ? defaults.altMilkPrice : 0) +
+  (defaults.large ? defaults.largePrice : 0);
+const grams = defaults.gramsPerCoffee + (defaults.extraShot ? defaults.extraShotGrams : 0);
+const milkMl = defaults.milkMlSmall + (defaults.large ? defaults.largeMilkMl : 0);
+const homeCost = (defaults.beansPrice / 1000) * grams + (defaults.milkPrice / 1000) * milkMl;
+const savingCup = cafeCost - homeCost;
+const coffeesPerBag = 1000 / grams;
+const coffeesPerMilk = 1000 / defaults.milkMlSmall;
+const savingWeek = savingCup * defaults.cupsPerDay * 7;
+const savingYear = savingCup * defaults.cupsPerDay * 365;
+const paybackDays = Math.ceil(defaults.machinePrice / (savingCup * defaults.cupsPerDay));
+
+const money = (value: number) =>
+  new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" }).format(value);
+const count = (value: number) =>
+  new Intl.NumberFormat("en-AU", { maximumFractionDigits: 1 }).format(value);
+---
+
+<section class="coffee-roi card" data-coffee-roi>
+  <form class="coffee-roi-form" data-coffee-roi-form>
+    <fieldset>
+      <legend>Cafe order</legend>
+      <label>
+        Cafe coffee price
+        <input type="number" name="cafePrice" min="0" step="0.01" value={defaults.cafePrice.toFixed(2)} inputmode="decimal" />
+      </label>
+      <label class="coffee-roi-check">
+        <input type="checkbox" name="extraShot" checked />
+        Extra shot +$0.50
+      </label>
+      <label class="coffee-roi-check">
+        <input type="checkbox" name="altMilk" checked />
+        Almond/alt milk +$0.50
+      </label>
+      <label class="coffee-roi-check">
+        <input type="checkbox" name="large" checked />
+        Large +$0.50
+      </label>
+      <label>
+        Cups per day
+        <input type="number" name="cupsPerDay" min="0" step="0.5" value={defaults.cupsPerDay} inputmode="decimal" />
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Home setup</legend>
+      <label>
+        1 kg beans price
+        <input type="number" name="beansPrice" min="0" step="0.01" value={defaults.beansPrice.toFixed(2)} inputmode="decimal" />
+      </label>
+      <p class="coffee-roi-hint muted">Allpress A.R.T. example. Extra shot adds 9 g to the dose.</p>
+      <label>
+        Grams per coffee
+        <input type="number" name="gramsPerCoffee" min="0" step="0.1" value={defaults.gramsPerCoffee} inputmode="decimal" />
+      </label>
+      <label>
+        1 L milk price
+        <input type="number" name="milkPrice" min="0" step="0.01" value={defaults.milkPrice.toFixed(2)} inputmode="decimal" />
+      </label>
+      <label>
+        Milk per small coffee (ml)
+        <input type="number" name="milkMlSmall" min="0" step="1" value={defaults.milkMlSmall} inputmode="decimal" />
+      </label>
+      <p class="coffee-roi-hint muted">Large adds 100 ml.</p>
+      <label>
+        Machine price (check today's price)
+        <input type="number" name="machinePrice" min="0" step="0.01" value={defaults.machinePrice.toFixed(2)} inputmode="decimal" />
+      </label>
+    </fieldset>
+  </form>
+
+  <div class="coffee-roi-results" aria-live="polite">
+    <p class="coffee-roi-headline display" data-out="headline">Pays for itself in {paybackDays} days</p>
+    <dl>
+      <div>
+        <dt>Cafe cost per cup</dt>
+        <dd data-out="cafeCost">{money(cafeCost)}</dd>
+      </div>
+      <div>
+        <dt>Home cost per cup</dt>
+        <dd data-out="homeCost">{money(homeCost)}</dd>
+      </div>
+      <div>
+        <dt>Saving per cup</dt>
+        <dd data-out="savingCup">{money(savingCup)}</dd>
+      </div>
+      <div>
+        <dt>Coffees per 1 kg bag</dt>
+        <dd data-out="coffeesPerBag">{count(coffeesPerBag)}</dd>
+      </div>
+      <div>
+        <dt>Small coffees per 1 L milk</dt>
+        <dd data-out="coffeesPerMilk">{count(coffeesPerMilk)}</dd>
+      </div>
+      <div>
+        <dt>Saving per week</dt>
+        <dd data-out="savingWeek">{money(savingWeek)}</dd>
+      </div>
+      <div>
+        <dt>Saving per year</dt>
+        <dd data-out="savingYear">{money(savingYear)}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .coffee-roi {
+    display: grid;
+    gap: 1.15rem;
+    padding: 1.1rem 1.15rem 1.2rem;
+    margin: 0.4rem 0 1.2rem;
+  }
+
+  .coffee-roi-form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .coffee-roi fieldset {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0.85rem 0.9rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.95rem;
+    background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+    min-width: 0;
+  }
+
+  .coffee-roi legend {
+    padding: 0 0.35rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .coffee-roi label {
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+
+  .coffee-roi-check {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 650;
+  }
+
+  .coffee-roi-check input {
+    width: 1.15rem;
+    height: 1.15rem;
+    padding: 0;
+    accent-color: var(--primary);
+    flex: 0 0 auto;
+  }
+
+  .coffee-roi-hint {
+    margin: -0.25rem 0 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+
+  .coffee-roi-headline {
+    margin: 0 0 0.85rem;
+    font-size: 1.45rem;
+    line-height: 1.25;
+    color: var(--accent);
+  }
+
+  .coffee-roi dl {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+  }
+
+  .coffee-roi dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .coffee-roi dl div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .coffee-roi dt {
+    color: var(--muted);
+    font-weight: 650;
+  }
+
+  .coffee-roi dd {
+    margin: 0;
+    font-weight: 800;
+    text-align: right;
+    color: var(--text);
+  }
+
+  @media (min-width: 720px) {
+    .coffee-roi-form {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+</style>
+
+<script>
+  const EXTRA_SHOT_PRICE = 0.5;
+  const ALT_MILK_PRICE = 0.5;
+  const LARGE_PRICE = 0.5;
+  const EXTRA_SHOT_GRAMS = 9;
+  const LARGE_MILK_ML = 100;
+
+  const roots = document.querySelectorAll<HTMLElement>("[data-coffee-roi]");
+
+  function money(value: number) {
+    return new Intl.NumberFormat("en-AU", {
+      style: "currency",
+      currency: "AUD",
+    }).format(value);
+  }
+
+  function count(value: number) {
+    return new Intl.NumberFormat("en-AU", {
+      maximumFractionDigits: 1,
+    }).format(value);
+  }
+
+  function num(form: HTMLFormElement, name: string) {
+    const field = form.elements.namedItem(name);
+    if (!(field instanceof HTMLInputElement)) return 0;
+    const value = Number.parseFloat(field.value);
+    return Number.isFinite(value) ? value : 0;
+  }
+
+  function checked(form: HTMLFormElement, name: string) {
+    const field = form.elements.namedItem(name);
+    return field instanceof HTMLInputElement && field.checked;
+  }
+
+  function setText(root: HTMLElement, key: string, value: string) {
+    const node = root.querySelector(`[data-out="${key}"]`);
+    if (node) node.textContent = value;
+  }
+
+  function update(root: HTMLElement) {
+    const form = root.querySelector("[data-coffee-roi-form]");
+    if (!(form instanceof HTMLFormElement)) return;
+
+    const extraShot = checked(form, "extraShot");
+    const altMilk = checked(form, "altMilk");
+    const large = checked(form, "large");
+    const cupsPerDay = Math.max(0, num(form, "cupsPerDay"));
+
+    const cafeCost =
+      Math.max(0, num(form, "cafePrice")) +
+      (extraShot ? EXTRA_SHOT_PRICE : 0) +
+      (altMilk ? ALT_MILK_PRICE : 0) +
+      (large ? LARGE_PRICE : 0);
+
+    const grams = Math.max(0, num(form, "gramsPerCoffee")) + (extraShot ? EXTRA_SHOT_GRAMS : 0);
+    const milkMl = Math.max(0, num(form, "milkMlSmall")) + (large ? LARGE_MILK_ML : 0);
+    const beansPrice = Math.max(0, num(form, "beansPrice"));
+    const milkPrice = Math.max(0, num(form, "milkPrice"));
+    const machinePrice = Math.max(0, num(form, "machinePrice"));
+    const milkMlSmall = Math.max(0, num(form, "milkMlSmall"));
+
+    const beanCost = grams > 0 ? (beansPrice / 1000) * grams : 0;
+    const milkCost = (milkPrice / 1000) * milkMl;
+    const homeCost = beanCost + milkCost;
+    const savingCup = cafeCost - homeCost;
+    const coffeesPerBag = grams > 0 ? 1000 / grams : 0;
+    const coffeesPerMilk = milkMlSmall > 0 ? 1000 / milkMlSmall : 0;
+    const savingWeek = savingCup * cupsPerDay * 7;
+    const savingYear = savingCup * cupsPerDay * 365;
+    const savingPerDay = savingCup * cupsPerDay;
+
+    setText(root, "cafeCost", money(cafeCost));
+    setText(root, "homeCost", money(homeCost));
+    setText(root, "savingCup", money(savingCup));
+    setText(root, "coffeesPerBag", grams > 0 ? count(coffeesPerBag) : "—");
+    setText(root, "coffeesPerMilk", milkMlSmall > 0 ? count(coffeesPerMilk) : "—");
+    setText(root, "savingWeek", money(savingWeek));
+    setText(root, "savingYear", money(savingYear));
+
+    if (savingCup <= 0 || savingPerDay <= 0) {
+      setText(root, "headline", "This setup does not pay for itself at these prices.");
+    } else {
+      const days = Math.ceil(machinePrice / savingPerDay);
+      setText(root, "headline", `Pays for itself in ${days} day${days === 1 ? "" : "s"}`);
+    }
+  }
+
+  roots.forEach((root) => {
+    const form = root.querySelector("[data-coffee-roi-form]");
+    if (!(form instanceof HTMLFormElement)) return;
+    form.addEventListener("input", () => update(root));
+    form.addEventListener("change", () => update(root));
+    form.addEventListener("submit", (event) => event.preventDefault());
+    update(root);
+  });
+</script>
