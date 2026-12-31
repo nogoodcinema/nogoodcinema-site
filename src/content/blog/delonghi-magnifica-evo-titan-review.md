@@ -33,14 +33,24 @@ What it does:
 
 The machine is only half the story. What actually fuels No, Good Cinema:
 
-- **Allpress A.R.T. Espresso** beans. Bold and chocolatey, and a proper specialty roast.
+- **[Allpress A.R.T. Espresso](https://allpress.com/shop)** beans. Bold and chocolatey, and a proper specialty roast.
 - **[MILKLAB Almond](https://www.amazon.com.au/dp/B087ZB318J?tag=nogoodcinema-22) (paid link),** the barista almond milk that froths and stretches like the real thing. Fun fact: MILKLAB is now the alternative milk of choice at Allpress cafes across Australia, so the two really are made for each other.
 
+## Coffee ROI calculator: how fast does it pay for itself?
+
+<!-- coffee-roi-calculator -->
+
+Defaults are examples. Plug in your own cafe order and prices.
+
 ## Is it worth it?
+
+Hands down, this coffee machine is the best bang-for-buck investment I've ever made.
 
 It's not cheap. RRP is around A$1,499, but it regularly sells for about A$1,000. If you're buying two or three cafe coffees a week, it doesn't take long to pay for itself, and you get your coffee exactly how you like it without leaving the house. For me it's the most-used piece of tech in the house, and yes, that includes the projector.
 
 [Check the current price on Amazon AU](https://www.amazon.com.au/dp/B0BHLSBWD2?tag=nogoodcinema-22) (paid link).
+
+BYO travel mug to keep the good times rolling. 👌
 
 *Disclosure: The Amazon links above are affiliate links (`nogoodcinema-22`). They cost you nothing extra and help keep No, Good Cinema running.*
 

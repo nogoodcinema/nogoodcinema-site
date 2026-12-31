@@ -1,9 +1,13 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection, getEntry, render } from "astro:content";
+import CoffeeRoiCalculator from "../../components/CoffeeRoiCalculator.astro";
 import YoutubeEmbed from "../../components/YoutubeEmbed.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { formatDate, readingTime, site, youtubeIdOf } from "../../lib/content";
 import { defaultBlogPhoto } from "../../lib/photos";
+
+const COFFEE_ROI_MARKER = "<!-- coffee-roi-calculator -->";
+const COFFEE_ROI_HEADING = "Coffee ROI calculator: how fast does it pay for itself?</h2>";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -17,6 +21,22 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const minutes = readingTime(post.body ?? "");
 const youtubeId = youtubeIdOf(post.data.youtubeId);
+const renderedPost = await getEntry("blog", post.id);
+const renderedHtml = renderedPost?.rendered?.html ?? post.rendered?.html ?? "";
+const markerIndex = renderedHtml.indexOf(COFFEE_ROI_MARKER);
+const headingIndex = renderedHtml.indexOf(COFFEE_ROI_HEADING);
+const splitCalculator =
+  markerIndex >= 0
+    ? {
+        before: renderedHtml.slice(0, markerIndex),
+        after: renderedHtml.slice(markerIndex + COFFEE_ROI_MARKER.length),
+      }
+    : headingIndex >= 0
+      ? {
+          before: renderedHtml.slice(0, headingIndex + COFFEE_ROI_HEADING.length),
+          after: renderedHtml.slice(headingIndex + COFFEE_ROI_HEADING.length),
+        }
+      : null;
 ---
 
 <BaseLayout
@@ -53,7 +73,17 @@ const youtubeId = youtubeIdOf(post.data.youtubeId);
     </div>
 
     <div class="prose-ngc">
-      <Content />
+      {
+        splitCalculator ? (
+          <>
+            <Fragment set:html={splitCalculator.before} />
+            <CoffeeRoiCalculator />
+            <Fragment set:html={splitCalculator.after} />
+          </>
+        ) : (
+          <Content />
+        )
+      }
     </div>
 
     <p class="text-sm">{site.amazonDisclosure}</p>
