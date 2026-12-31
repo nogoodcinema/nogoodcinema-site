@@ -59,7 +59,7 @@ Defaults are examples. Plug in your own cafe order and prices.
 
 Hands down, this coffee machine is the best bang-for-buck investment I've ever made.
 
-The Evo Next has an RRP of A$1,399 and was A$788 on Amazon AU at the time of writing. With 4 to 6 coffees a day in our house, it paid for itself fast. For me it's the most-used piece of tech in the house, and yes, that includes the projector.
+**RRP A$1,399, on Amazon AU for A$788 at the time of writing: that's about 44% off, and exactly the kind of bang-for-buck bargain we hunt for at No, Good Cinema.** With 4 to 6 coffees a day in our house, it paid for itself fast. For me it's the most-used piece of tech in the house, and yes, that includes the projector.
 
 [Check the current price on Amazon AU](https://www.amazon.com.au/dp/B0GRLP61RZ?tag=nogoodcinema-22) (paid link).
 
