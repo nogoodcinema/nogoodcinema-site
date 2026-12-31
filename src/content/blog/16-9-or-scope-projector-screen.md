@@ -1,8 +1,8 @@
 ---
-title: "16:9 or Scope? How to Choose a Projector Screen Shape Before You Buy"
+title: "The Right Screen Size Is Probably Not What You Think | 16:9 vs Scope"
 description: "A plain-English guide to choosing a 16:9 or 2.35:1 projector screen: what the ratios mean, which shape suits TV, sport, gaming or films, and why I measure the room before I buy."
-pubDate: 2026-12-30
-updatedDate: 2026-12-30
+pubDate: 2026-12-31
+updatedDate: 2026-12-31
 tags:
   - Home Theatre
   - Projector
@@ -10,18 +10,16 @@ tags:
   - Screen Size
 draft: false
 featured: false
-youtubeId: ""
+youtubeId: "XRD_9K8yArc"
 image: "/images/screen-ratios/aspect-ratios-compared.png"
 imageAlt: "Diagram comparing 1.43:1, 1.78:1, 2.00:1 and 2.39:1 pictures on a 16:9 screen and on a 2.35:1 scope screen."
 ---
 
-<!-- YOUTUBE EMBED: leave youtubeId empty until the companion video is live. Paste only the video ID into youtubeId in the front matter, for example dQw4w9WgXcQ. The blog template will then show the embed above this post. Do not add a visible player here while the ID is blank. -->
-
 If you are about to buy a projector screen, the first real fork in the road is the shape. Do you go **16:9**, the same shape as pretty much every big TV, or a wider **scope** screen, around 2.35:1?
 
-I have a 2.35:1 screen in my room, and I am glad I do. That does not make it the right answer for everyone. This post is the written companion to the video I am putting together on the same question. I will walk through what I wish I had slowed down on, including the bit where I bought the screen before I measured the wall.
+I have a 2.35:1 screen in my room, and I am glad I do. That does not make it the right answer for everyone. This post is the written companion to the video on the same question. I will walk through what I wish I had slowed down on, including the bit where I bought the screen before I measured the wall.
 
-Build trust first: every room is a compromise. The useful question is which compromise you will notice less on the nights you actually use the room.
+Every room is a compromise. The useful question is which compromise you will notice less on the nights you actually use the room.
 
 ## The shapes you will actually see
 
@@ -51,7 +49,7 @@ If you keep the **same screen height**, a 16:9 screen is really a constant-width
 
 ![Side-by-side comparison of a TV show and a scope movie on a 16:9 screen versus a 2.35:1 scope screen at the same height](/images/screen-ratios/constant-image-height.png)
 
-*Same screen height. The question is which content gets the biggest picture. Comparison inspired by Family Home Theater, "Constant Image Height Screens".*
+*Same screen height. The question is which content gets the biggest picture. Comparison inspired by [Family Home Theater, "Constant Image Height Screens"](https://www.youtube.com/watch?v=gP9zgYgbg8U).*
 
 If most of your nights are films, the scope screen gives those films the bigger picture. If most of your nights are TV, sport and games, the 16:9 screen gives that content the bigger picture. Neither screen makes every source fill every inch. You are choosing which content you care about more.
 
@@ -131,7 +129,7 @@ As an Amazon Associate I earn from qualifying purchases.
 
 ## What is still coming
 
-My **Spexman ACE 50 M** anamorphic lens has arrived at the post office. It is **not installed, and I have not tested it**. I am not going to pretend otherwise. Part two will be the fitting, the first pictures, and whether it earns its place in this room. Until then, treat the lens as a plan, not a result.
+My **Spexman ACE 50 M** anamorphic lens has cleared customs and is ready to collect from the Swan Hill post office. The unboxing and first look are coming soon. It is **not installed, and I have not tested it**. I am not going to pretend otherwise. Until then, treat the lens as a plan, not a result.
 
 The **HDFury 8K Luma** is on pre-order. The first batch is due in **late January 2027**. I am interested in it for aspect-ratio switching, so a film that changes shape mid-movie does not turn into a scramble for the remote. Again, that is a plan. I have no results to share yet.
 
