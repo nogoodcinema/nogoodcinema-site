@@ -19,7 +19,7 @@ Every video, blog post and late-night edit on this channel starts the same way: 
 
 *Heads up: I own the older Magnifica Evo (ECAM290.83.TB). It's no longer sold, so the links in this post go to its replacement, the Magnifica Evo Next.*
 
-[DeLonghi Magnifica Evo Next (ECAM310.80.TB) on Amazon AU](https://www.amazon.com.au/dp/B0GRLP61RZ?tag=nogoodcinema-22) (paid link)
+[DeLonghi Magnifica Evo Next (ECAM310.80.TB) on Amazon AU](https://www.amazon.com.au/dp/B0GRLP61RZ?tag=nogoodcinema-web-22) (paid link)
 
 ## The machine
 
@@ -47,7 +47,7 @@ What carries over:
 The machine is only half the story. What actually fuels No, Good Cinema:
 
 - **[Allpress A.R.T. Espresso](https://allpress.com/shop)** beans. Bold and chocolatey, and a proper specialty roast.
-- **[MILKLAB Almond](https://www.amazon.com.au/dp/B087ZB318J?tag=nogoodcinema-22) (paid link),** the barista almond milk that froths and stretches like the real thing. Fun fact: MILKLAB is now the alternative milk of choice at Allpress cafes across Australia, so the two really are made for each other.
+- **[MILKLAB Almond](https://www.amazon.com.au/dp/B087ZB318J?tag=nogoodcinema-web-22) (paid link),** the barista almond milk that froths and stretches like the real thing. Fun fact: MILKLAB is now the alternative milk of choice at Allpress cafes across Australia, so the two really are made for each other.
 
 ## Coffee ROI calculator: how fast does it pay for itself?
 
@@ -61,10 +61,10 @@ Hands down, this coffee machine is the best bang-for-buck investment I've ever m
 
 **RRP A$1,399, on Amazon AU for A$788 at the time of writing: that's about 44% off, and exactly the kind of bang-for-buck bargain we hunt for at No, Good Cinema.** With 4 to 6 coffees a day in our house, it paid for itself fast. For me it's the most-used piece of tech in the house, and yes, that includes the projector.
 
-[Check the current price on Amazon AU](https://www.amazon.com.au/dp/B0GRLP61RZ?tag=nogoodcinema-22) (paid link).
+[Check the current price on Amazon AU](https://www.amazon.com.au/dp/B0GRLP61RZ?tag=nogoodcinema-web-22) (paid link).
 
 BYO travel mug to keep the good times rolling. 👌
 
-*Disclosure: The Amazon links above are affiliate links (`nogoodcinema-22`). They cost you nothing extra and help keep No, Good Cinema running.*
+*Disclosure: The Amazon links above are affiliate links (`nogoodcinema-web-22`). They cost you nothing extra and help keep No, Good Cinema running.*
 
 As an Amazon Associate I earn from qualifying purchases.

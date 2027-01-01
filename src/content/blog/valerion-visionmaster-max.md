@@ -110,6 +110,6 @@ I compared Australian prices on 28 December 2026. Amazon AU was in line with mos
 
 My full personal review and video are coming soon. Stay tuned.
 
-*Disclosure: The Amazon link above is an affiliate link (`nogoodcinema-22`). It costs you nothing extra and helps keep No, Good Cinema running.*
+*Disclosure: The Amazon link above is an affiliate link (`nogoodcinema-web-22`). It costs you nothing extra and helps keep No, Good Cinema running.*
 
 As an Amazon Associate I earn from qualifying purchases.

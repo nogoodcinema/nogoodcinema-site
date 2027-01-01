@@ -123,7 +123,7 @@ If you want another set of eyes on this projector in a bigger room, [Build Monta
 
 You can find the VisionMaster Max (3500 ISO Lumens version) on Amazon AU here: <a href="https://link.amazon/B0b3Wb2si" target="_blank" rel="sponsored nofollow noopener noreferrer">Valerion VisionMaster Max on Amazon AU</a> (paid link).
 
-*Disclosure: The Amazon link above is an affiliate link (`nogoodcinema-22`). It costs you nothing extra and helps keep No, Good Cinema running.*
+*Disclosure: The Amazon link above is an affiliate link (`nogoodcinema-web-22`). It costs you nothing extra and helps keep No, Good Cinema running.*
 
 As an Amazon Associate I earn from qualifying purchases.
 

@@ -18,7 +18,7 @@ imageAlt: "Front of the No, Good Cinema room looking toward the wide cinemascope
 
 *Updated December 26, 2026 — Boxing Day Deal (ends Dec 30)*
 
-You do not need a $1,000 dedicated music streamer to turn your home theatre into a serious hi-res and Dolby Atmos music rig. Right now for Boxing Day, the [Amazon Fire TV Stick 4K Max (2nd Gen)](https://www.amazon.com.au/Stick-Stream-Prime-Video-Netflix/dp/B0CW4F344C?tag=nogoodcinema-22) (paid link) is down to **A$59 delivered on Amazon AU** (RRP A$149, usual street price A$119) through **December 30** — and honestly, even at full RRP it is still cracking value compared to dedicated audiophile streamers.
+You do not need a $1,000 dedicated music streamer to turn your home theatre into a serious hi-res and Dolby Atmos music rig. Right now for Boxing Day, the [Amazon Fire TV Stick 4K Max (2nd Gen)](https://www.amazon.com.au/Stick-Stream-Prime-Video-Netflix/dp/B0CW4F344C?tag=nogoodcinema-web-22) (paid link) is down to **A$59 delivered on Amazon AU** (RRP A$149, usual street price A$119) through **December 30** — and honestly, even at full RRP it is still cracking value compared to dedicated audiophile streamers.
 
 ## Why This Little Stick Punches Way Above Its Price
 
@@ -39,12 +39,12 @@ Amazon Music's built-in **Top 100 Dolby Atmos** and curated Spatial Audio playli
 
 ## Quick Setup Checklist
 
-- Plug the [Fire TV Stick 4K Max](https://www.amazon.com.au/Stick-Stream-Prime-Video-Netflix/dp/B0CW4F344C?tag=nogoodcinema-22) (paid link) directly into an HDMI port on your AVR (use the included short HDMI extender if ports are tight).
+- Plug the [Fire TV Stick 4K Max](https://www.amazon.com.au/Stick-Stream-Prime-Video-Netflix/dp/B0CW4F344C?tag=nogoodcinema-web-22) (paid link) directly into an HDMI port on your AVR (use the included short HDMI extender if ports are tight).
 - On Fire TV, go to **Settings → Display & Sounds → Audio → Surround Sound** and choose **Best Available**.
 - Open **Amazon Music Unlimited** and check your AVR front panel — it should show **Dolby Atmos** on Atmos tracks and clean multi-bit-rate PCM/HDMI audio on Ultra HD stereo tracks.
 
-Need the matching trial? [Amazon Music Unlimited](https://www.amazon.com.au/music/unlimited?tag=nogoodcinema-22) (paid link).
+Need the matching trial? [Amazon Music Unlimited](https://www.amazon.com.au/music/unlimited?tag=nogoodcinema-web-22) (paid link).
 
-*Disclosure: The Amazon link above is an affiliate link (`nogoodcinema-22`). It costs you nothing extra and helps keep No, Good Cinema running.*
+*Disclosure: The Amazon link above is an affiliate link (`nogoodcinema-web-22`). It costs you nothing extra and helps keep No, Good Cinema running.*
 
 As an Amazon Associate I earn from qualifying purchases.
