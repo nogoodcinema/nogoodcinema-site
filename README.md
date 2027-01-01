@@ -94,7 +94,7 @@ Display mode defaults to Dim for every new visitor and does not follow the syste
 
 ## Affiliate and contact notes
 
-- Amazon AU links use tag `nogoodcinema-22` and are marked `(paid link)`.
+- Amazon AU links use tag `nogoodcinema-web-22` and are marked `(paid link)`.
 - The site footer and `/gear` show: **As an Amazon Associate I earn from qualifying purchases.**
 - Do not hotlink or scrape Amazon product images.
 - Hello Atmos is a general Dolby Atmos reference catalogue, not an Amazon Music search tool.

@@ -28,7 +28,7 @@ This is the rack that now lives in the cinema room under the Anthem. Core parts 
 - 1 × [IKEA APTITLIG bamboo butcher's block, 45 × 36 cm](https://www.ikea.com/au/en/p/aptitlig-butchers-block-bamboo-60233431/) — A$15.99
 - 1 × [Bunnings Surface Gard 30mm black rubber bumpers, 4 pack](https://www.bunnings.com.au/surface-gard-30mm-black-round-rubber-bumper-4-pieces_p0262217) — A$5.30, for isolating the chopping block
 - 1 × [Bunnings Zenith 50mm angle brackets, 12 pack](https://www.bunnings.com.au/zenith-50mm-zinc-plated-angle-bracket-12-pack_p0044065) — A$9.40, simple L-brackets to join the stacked tiers
-- Optional cooling: [AC Infinity MULTIFAN S7 Quiet Dual 120mm USB Fan](https://www.amazon.com.au/dp/B00JLV4BWC?tag=nogoodcinema-22) (paid link)
+- Optional cooling: [AC Infinity MULTIFAN S7 Quiet Dual 120mm USB Fan](https://www.amazon.com.au/dp/B00JLV4BWC?tag=nogoodcinema-web-22) (paid link)
 
 That is **A$70.67** for the rack itself. You will also want a saw, a square, wood glue or screws, and a drill. IKEA lists the LACK tabletop at a **10 kg max load**, so treat this as a tidy furniture hack, keep the AVR centred, and do not pile extra heavy boxes on a single LACK top.
 
@@ -93,7 +93,7 @@ The lower opening is sized for the AVR and the butcher's block. The top shelf is
 
 A closed cabinet cooks a receiver. This rack does the opposite: open sides, a gap above the Anthem, and room air moving through.
 
-For long Atmos sessions I sit the [AC Infinity MULTIFAN S7](https://www.amazon.com.au/dp/B00JLV4BWC?tag=nogoodcinema-22) (paid link) on top of the Anthem. It is a quiet dual 120 mm USB fan kit, so it can run off a USB port and pull heat off the top vents without adding a noisy rack fan. Natural ventilation does most of the work. The fans are there for the nights when the room is shut up and the MRX 1140 is driving the 9.2.6 layout hard.
+For long Atmos sessions I sit the [AC Infinity MULTIFAN S7](https://www.amazon.com.au/dp/B00JLV4BWC?tag=nogoodcinema-web-22) (paid link) on top of the Anthem. It is a quiet dual 120 mm USB fan kit, so it can run off a USB port and pull heat off the top vents without adding a noisy rack fan. Natural ventilation does most of the work. The fans are there for the nights when the room is shut up and the MRX 1140 is driving the 9.2.6 layout hard.
 
 ![Finished purple-lit floating IKEA LACK rack holding the Anthem MRX 1140 on the bamboo butcher's block with dual AC Infinity USB cooling fans on top](/images/diy-lack-rack/finished-anthem-rack-hero.jpg)
 
@@ -101,4 +101,4 @@ For long Atmos sessions I sit the [AC Infinity MULTIFAN S7](https://www.amazon.c
 
 That is the whole build. Two cheap IKEA tables, a chopping board, rubber feet, L-brackets, and a floating plinth so it looks like furniture. If you already own a LACK or two, you are most of the way there.
 
-*The Amazon link above is an affiliate link (`nogoodcinema-22`). It costs you nothing extra and helps keep No, Good Cinema running.*
+*The Amazon link above is an affiliate link (`nogoodcinema-web-22`). It costs you nothing extra and helps keep No, Good Cinema running.*

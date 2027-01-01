@@ -6,7 +6,7 @@
       "id": "boxing-day-fire-tv",
       "title": "Boxing Day Deal: Fire TV Stick 4K Max A$59",
       "description": "Amazon AU Boxing Day price through 30 December. Plug it into the AVR for hi-res and Dolby Atmos music.",
-      "url": "https://www.amazon.com.au/Stick-Stream-Prime-Video-Netflix/dp/B0CW4F344C?tag=nogoodcinema-22",
+      "url": "https://www.amazon.com.au/Stick-Stream-Prime-Video-Netflix/dp/B0CW4F344C?tag=nogoodcinema-web-22",
       "paid": true,
       "external": true,
       "badge": "Boxing Day"
@@ -15,7 +15,7 @@
       "id": "amazon-music-unlimited",
       "title": "Amazon Music Unlimited Free Trial",
       "description": "Start a free trial and play lossless, Ultra HD, and Dolby Atmos music on a compatible Fire TV device.",
-      "url": "https://www.amazon.com.au/music/unlimited?tag=nogoodcinema-22",
+      "url": "https://www.amazon.com.au/music/unlimited?tag=nogoodcinema-web-22",
       "paid": true,
       "external": true,
       "badge": "Free trial"
